@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>FM noon</title>
+<meta name="claude:search" content="Bilingual English and Arabic facility maintenance app called FM noon. Log spare-part materials, meter readings, preventive maintenance tasks, vendor visits fire system visits and technician ratings per facility, edit quantities, see low stock and search the tables. Has facility tabs and a right-to-left layout. A simple inventory tracker or CMMS.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--bg2:#f8f9fb;--ink:#0f1a2e;--mut:#6b7385;--line:#e6e8ee;--pill:#eef0f5;--red:#d92d3a;--redbg:#fdecee;--blue:#2f6fed;--bluebg:#e9f0ff;--grn:#17a05d;--grnbg:#e3f7ec;--org:#e08a14;--orgbg:#fff1db;--navy:#0f1a2e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141d;--bg2:#161b27;--ink:#eef1f7;--mut:#98a1b5;--line:#262d3d;--pill:#212838;--redbg:#3a1a20;--bluebg:#1a2745;--grnbg:#12301f;--orgbg:#3a2a10;--navy:#eef1f7}}
+:root[data-theme="dark"]{--bg:#10141d;--bg2:#161b27;--ink:#eef1f7;--mut:#98a1b5;--line:#262d3d;--pill:#212838;--redbg:#3a1a20;--bluebg:#1a2745;--grnbg:#12301f;--orgbg:#3a2a10;--navy:#eef1f7}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg2);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:14px}
+.app{display:flex;min-height:100vh}
+aside{width:250px;background:var(--bg);border-inline-end:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px}
+.logo{width:40px;height:40px;border-radius:10px;background:#ffe600;display:grid;place-items:center;font-weight:700;color:#111}
+.brand b{font-size:18px;display:block}.brand small{font-size:10px;color:var(--mut)}
+.grp{font-size:12px;color:var(--mut);padding:14px 10px 6px;font-weight:500}
+.nav{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:var(--ink);cursor:pointer;border:0;background:none;width:100%;font:inherit;text-align:start}
+.nav:hover,.nav.on{background:var(--pill)}
+.nav i{width:18px;text-align:center;color:var(--mut);font-style:normal}
+main{flex:1;min-width:0}
+header{background:var(--bg);border-bottom:1px solid var(--line);padding:14px 28px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.crumb{font-size:12px;color:var(--mut)}h1{margin:2px 0 0;font-size:22px}
+.tools{display:flex;gap:10px;align-items:center}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-width:260px;color:var(--mut);background:var(--bg)}
+.search input{border:0;outline:0;background:none;font:inherit;color:var(--ink);flex:1}
+.sq{height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-weight:600;padding:0 14px;cursor:pointer}
+.bell{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);display:grid;place-items:center}
+.wrap{padding:24px 28px;display:flex;flex-direction:column;gap:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px;position:relative;text-align:start}
+.stat span{color:var(--mut)}.stat strong{display:block;font-size:34px;margin:4px 0 2px}.stat small{color:var(--mut)}
+.ic{position:absolute;top:16px;inset-inline-end:16px;width:38px;height:38px;border-radius:10px;display:grid;place-items:center}
+.tabs{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:7px 12px;font:inherit;cursor:pointer;display:flex;gap:7px;align-items:center}
+.tab em{font-style:normal;background:var(--pill);border-radius:999px;padding:0 8px;font-size:12px;color:var(--mut)}
+.tab.on{background:var(--navy);color:var(--bg);border-color:var(--navy)}.tab.on em{background:#ffffff26;color:inherit}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ch{padding:20px 20px 14px}.ch h2{margin:0;font-size:16px}.ch p{margin:4px 0 0;color:var(--mut);font-size:13px}
+.filters{padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.filters input,.filters select{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 12px;font:inherit}
+.filters input{min-width:200px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:820px}
+th,td{padding:13px 20px;text-align:start;border-top:1px solid var(--line);white-space:nowrap}
+th{color:var(--mut);font-weight:500;background:var(--bg2)}
+.empty{padding:48px 20px;text-align:center;color:var(--mut)}
+.card[hidden]{display:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.btn{background:var(--navy);color:var(--bg);border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+.btn.ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.form{padding:16px 20px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;background:var(--bg2)}
+.form[hidden],.err[hidden]{display:none}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut)}
+.form .dayrow{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--mut)}
+.form .dayrow[hidden],.form label[hidden]{display:none}
+.form .dayrow label{flex-direction:row;align-items:center;gap:6px;border:1px solid var(--line);border-radius:16px;padding:4px 10px;color:var(--ink);cursor:pointer}
+.form .dayrow input{width:auto;padding:0}
+.form input,.form select,.form textarea{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 10px;font:inherit}
+.err{color:var(--red);font-size:13px;padding:10px 20px 0}
+.badge{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:500}
+.b-late{background:var(--redbg);color:var(--red)}.b-done{background:var(--grnbg);color:var(--grn)}
+.link.edit{color:var(--blue);margin-inline-end:14px}
+tr[hidden]{display:none}
+.link{background:none;border:0;font:inherit;font-weight:600;cursor:pointer;color:var(--red)}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.app{flex-direction:column}aside{width:100%;flex-direction:row;gap:8px;padding:8px 12px;border-inline-end:0;border-bottom:1px solid var(--line)}aside{flex-wrap:wrap}aside .nav{width:auto;justify-content:center;white-space:nowrap}.search{min-width:0;flex:1}}
+
+body{overflow-x:hidden}#menu,#ov{display:none}.grp{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--mut);padding:14px 10px 4px}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 20px;border-top:1px solid var(--line)}.ctl select{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;background:var(--bg);color:var(--ink);max-width:100%}.ctl span{color:var(--mut);font-size:13px}
+.home{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.hc{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;text-align:start;font:inherit;color:var(--ink)}.hc b{display:block;font-size:30px;line-height:1.1}.hc span{color:var(--mut);font-size:13px}.hc.bad b{color:var(--red)}.hc.ok b{color:var(--grn)}
+.hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:14px}.hl .card{padding:16px}.hl h3{margin:0 0 10px;font-size:15px}.hl li{padding:6px 0;border-top:1px solid var(--line);font-size:14px;list-style:none}.hl ul{margin:0;padding:0}.hl .none{color:var(--mut);font-size:14px}.hbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.hbar h2{margin:0;font-size:18px}
+@media(max-width:900px){
+aside{position:fixed;top:0;bottom:0;inset-inline-start:0;width:80%;max-width:300px;z-index:60;flex-direction:column;flex-wrap:nowrap;overflow-y:auto;padding:16px 12px;border-bottom:0;border-inline-end:1px solid var(--line);transform:translateX(-105%);transition:transform .2s}
+[dir=rtl] aside{transform:translateX(105%)}
+.open aside{transform:none}.open #ov{display:block;position:fixed;inset:0;background:#0006;z-index:55}
+#menu{display:grid;place-items:center;width:40px;padding:0}
+aside .nav{width:100%;justify-content:flex-start}
+header{padding:10px 12px}.wrap{padding:14px 12px}.tools{width:100%}.search{min-width:0;flex:1}table{min-width:600px}th,td{padding:11px 14px}}
+@media(max-width:600px){.brand b,.crumb{display:none}h1{font-size:18px}}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%23ffe600%22/%3E%3Cpath%20d%3D%22M5%2017%2020%205l15%2012%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20transform%3D%22translate%2814%2010.5%29%20scale%28.5%29%22%20fill%3D%22%23111%22%20d%3D%22M22.7%2019l-9.1-9.1c.9-2.3.4-5-1.5-6.900C10.100%201%207.100.6%204.700%201.700L9%206%206%209%201.600%204.700C.4%207.100.9%2010.100%202.900%2012.100c1.900%201.900%204.600%202.400%206.900%201.500l9.100%209.100c.4.4%201%20.4%201.400%200l2.300-2.300c.5-.4.5-1.100.1-1.400z%22/%3E%3Ctext%20x%3D%2220%22%20y%3D%2235%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%20fill%3D%22%23111%22%3EFM%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="app">
+<aside>
+ <button class="nav on" data-pg="home"><i>🏠</i><span data-t="nav_h"></span></button>
+ <div class="grp" data-t="g1"></div>
+ <button class="nav" data-pg="att"><i>🕒</i><span data-t="nav_at"></span></button>
+ <button class="nav" data-pg="day"><i>✅</i><span data-t="nav_d"></span></button>
+ <div class="grp" data-t="g2"></div>
+ <button class="nav" data-pg="ppm"><i>🔧</i><span data-t="nav_n"></span></button>
+ <button class="nav" data-pg="read"><i>📈</i><span data-t="nav_r"></span></button>
+ <button class="nav" data-pg="ast"><i>🏷️</i><span data-t="nav_as"></span></button>
+ <div class="grp" data-t="g3"></div>
+ <button class="nav" data-pg="mat"><i>📦</i><span data-t="mt"></span></button>
+ <button class="nav" data-pg="vis"><i>🚚</i><span data-t="nav_v"></span></button>
+ <button class="nav" data-pg="fire"><i>🔥</i><span data-t="nav_q"></span></button>
+ <div class="grp" data-t="g4"></div>
+ <button class="nav" data-pg="team"><i>👥</i><span data-t="nav_tm"></span></button>
+ <button class="nav" data-pg="rate"><i>⭐</i><span data-t="nav_k"></span></button>
+<div style="flex:1"></div> <button class="nav" data-pg="set"><i>⚙️</i><span data-t="nav_s"></span></button>
+</aside>
+<div id="ov"></div>
+<main>
+<header>
+ <div style="display:flex;align-items:center;gap:14px"><button class="sq" id="menu" aria-label="menu">☰</button><div class="brand" style="padding:0"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="100%" height="100%"><rect width="40" height="40" rx="10" fill="#ffe600"/><path d="M5 17 20 5l15 12" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(14 10.5) scale(.5)" fill="#111" d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.900C10.100 1 7.100.6 4.700 1.700L9 6 6 9 1.600 4.700C.4 7.100.9 10.100 2.900 12.100c1.900 1.900 4.600 2.400 6.900 1.500l9.100 9.100c.4.4 1 .4 1.400 0l2.300-2.300c.5-.4.5-1.100.1-1.400z"/><text x="20" y="35" font-family="Arial,sans-serif" font-size="12" font-weight="900" text-anchor="middle" fill="#111">FM</text></svg></div><b>FM noon</b></div><div><div class="crumb" data-t="crumb"></div><h1 data-t="pm"></h1></div></div>
+ <div class="tools">
+  <label class="search">⌕<input data-p="search"></label>
+  <button class="sq" id="lang">العربية</button>
+  <div class="bell">🔔</div>
+ </div>
+</header>
+<div class="wrap" id="content">
+ <div class="tabs" id="fac"></div>
+ <div id="pgHome"></div>
+  <div class="card" id="pgMat">
+  <div class="ch top"><div><h2 data-t="mt"></h2><p data-t="md"></p></div><button class="btn" id="addb" data-t="add"></button></div>
+  <div class="form" id="form" hidden>
+   <label><span data-t="c_code"></span><input id="fcode" data-p="p_code"></label>
+   <label><span data-t="c_name"></span><input id="fname" data-p="p_name"></label>
+   <label><span data-t="c_unit"></span><select id="funit"><option value="pcs" data-t="u_pcs"></option><option value="box" data-t="u_box"></option><option value="m" data-t="u_m"></option><option value="kg" data-t="u_kg"></option><option value="l" data-t="u_l"></option></select></label>
+   <label><span data-t="c_qty"></span><input id="fqty" type="number" min="0" value="0"></label>
+   <label><span data-t="c_min"></span><input id="fmin" type="number" min="0" value="0"></label>
+   <div style="display:flex;gap:8px"><button class="btn" id="saveb" data-t="save"></button><button class="btn ghost" id="cancelb" data-t="cancel"></button></div>
+  </div>
+  <div class="err" id="err" hidden></div>
+  <div class="tw"><table><thead><tr><th data-t="c_code"></th><th data-t="c_name"></th><th data-t="c_unit"></th><th data-t="c_qty"></th><th data-t="c_min"></th><th data-t="c_status"></th><th></th></tr></thead><tbody id="mrows"></tbody></table></div>
+ </div>
+ <div class="card" id="pgRead" hidden>
+  <div class="ch top"><div><h2 data-t="rt"></h2><p data-t="rd"></p></div><button class="btn" id="raddb" data-t="radd"></button></div>
+  <div class="form" id="rform" hidden>
+   <label><span data-t="r_point"></span><input id="rpoint" data-p="p_point"></label>
+   <label><span data-t="r_value"></span><input id="rval" type="number" step="any"></label>
+   <label><span data-t="r_unit"></span><input id="runit" data-p="p_unit"></label>
+   <label><span data-t="r_time"></span><input id="rtime" type="datetime-local"></label>
+   <label><span data-t="r_note"></span><input id="rnote"></label>
+   <div style="display:flex;gap:8px"><button class="btn" id="rsaveb" data-t="rsave"></button><button class="btn ghost" id="rcancelb" data-t="cancel"></button></div>
+  </div>
+  <div class="err" id="rerr" hidden></div>
+  <div class="tw"><table><thead><tr><th data-t="r_time"></th><th data-t="r_point"></th><th data-t="r_value"></th><th data-t="r_unit"></th><th data-t="r_note"></th><th></th></tr></thead><tbody id="rrows"></tbody></table></div>
+ </div>
+ <div class="card" id="pgAsg" hidden>
+  <div class="ch top"><div><h2 data-t="at"></h2><p data-t="ad"></p></div><button class="btn" id="aaddb" data-t="aadd"></button></div>
+  <div class="form" id="aform" hidden>
+   <label><span data-t="r_point"></span><input id="apoint" data-p="p_point"></label>
+   <label><span data-t="r_unit"></span><input id="aunit" data-p="p_unit"></label>
+   <label><span data-t="n_freq"></span><select id="afreq"><option value="d1" data-t="n_d1"></option><option value="d7" data-t="n_d7"></option><option value="m1" data-t="n_m1"></option><option value="wk" data-t="n_wk"></option></select></label>
+   <label><span data-t="to"></span><select id="ato"></select></label>
+   <label id="asitel"><span data-t="b_site2"></span><select id="asite"><option value="" data-t="b_cur"></option><option value="CFC3">CFC3</option><option value="CFC4">CFC4</option><option value="both" data-t="b_both"></option></select></label>
+   <div class="dayrow" id="adays" hidden><span data-t="n_days"></span><label><input type="checkbox" value="6"><span data-t="wd6"></span></label><label><input type="checkbox" value="0"><span data-t="wd0"></span></label><label><input type="checkbox" value="1"><span data-t="wd1"></span></label><label><input type="checkbox" value="2"><span data-t="wd2"></span></label><label><input type="checkbox" value="3"><span data-t="wd3"></span></label><label><input type="checkbox" value="4"><span data-t="wd4"></span></label><label><input type="checkbox" value="5"><span data-t="wd5"></span></label></div>
+   <div style="display:flex;gap:8px"><button class="btn" id="asaveb" data-t="save_a"></button><button class="btn ghost" id="acancelb" data-t="cancel"></button></div>
+  </div>
+  <div class="err" id="aerr" hidden></div>
+  <div class="form" id="abulk"><label><span data-t="b_to"></span><select id="abto"></select></label><label><span data-t="b_site2"></span><select id="absite"><option value="" data-t="b_cur"></option><option value="CFC3">CFC3</option><option value="CFC4">CFC4</option><option value="both" data-t="b_both"></option></select></label><label><span data-t="b_sched"></span><select id="abfreq"><option value="" data-t="b_keep"></option><option value="d1" data-t="n_d1"></option><option value="d7" data-t="n_d7"></option><option value="m1" data-t="n_m1"></option><option value="wk" data-t="n_wk"></option></select></label><div class="dayrow" id="abdays" hidden><span data-t="n_days"></span><label><input type="checkbox" value="6"><span data-t="wd6"></span></label><label><input type="checkbox" value="0"><span data-t="wd0"></span></label><label><input type="checkbox" value="1"><span data-t="wd1"></span></label><label><input type="checkbox" value="2"><span data-t="wd2"></span></label><label><input type="checkbox" value="3"><span data-t="wd3"></span></label><label><input type="checkbox" value="4"><span data-t="wd4"></span></label><label><input type="checkbox" value="5"><span data-t="wd5"></span></label></div><div><button class="btn" id="abgo" data-t="b_go"></button></div><label><span data-t="b_site"></span><select id="aisite"><option value="" data-t="b_cur"></option><option value="CFC3">CFC3</option><option value="CFC4">CFC4</option><option value="both" data-t="b_both"></option></select></label><div><button class="btn ghost" id="aimp" data-t="b_impa"></button></div></div>
+  <div class="tw"><table><thead><tr><th><input type="checkbox" id="aall"></th><th data-t="r_point"></th><th data-t="r_unit"></th><th data-t="n_freq"></th><th data-t="to"></th><th data-t="n_last"></th><th></th></tr></thead><tbody id="arows"></tbody></table></div>
+ </div>
+ <div class="card" id="pgVis" hidden>
+  <div class="ch top"><div><h2 data-t="vt"></h2><p data-t="vd"></p></div><button class="btn" id="vaddb" data-t="vadd"></button></div>
+  <div class="form" id="vform" hidden>
+   <label><span data-t="v_time"></span><input id="vtime" type="datetime-local"></label>
+   <label><span data-t="v_vendor"></span><input id="vvendor"></label>
+   <label><span data-t="v_tech"></span><input id="vtech"></label>
+   <label><span data-t="v_work"></span><input id="vwork"></label>
+   <label><span data-t="r_note"></span><input id="vnote"></label>
+   <div style="display:flex;gap:8px"><button class="btn" id="vsaveb" data-t="vsave"></button><button class="btn ghost" id="vcancelb" data-t="cancel"></button></div>
+  </div>
+  <div class="err" id="verr" hidden></div>
+  <div class="tw"><table><thead><tr><th data-t="v_time"></th><th data-t="v_vendor"></th><th data-t="v_tech"></th><th data-t="v_work"></th><th data-t="r_note"></th><th></th></tr></thead><tbody id="vrows"></tbody></table></div>
+ </div>
+ <div class="card" id="pgFire" hidden>
+  <div class="ch top"><div><h2 data-t="qvt"></h2><p data-t="qvd"></p></div><button class="btn" id="qaddb" data-t="qvadd"></button></div>
+  <div class="form" id="qform" hidden>
+   <label><span data-t="v_time"></span><input id="qtime" type="datetime-local"></label>
+   <label><span data-t="qv_vendor"></span><input id="qvendor"></label>
+   <label><span data-t="qv_tech"></span><input id="qtech"></label>
+   <label><span data-t="qv_work"></span><input id="qwork"></label>
+   <label><span data-t="r_note"></span><input id="qnote"></label>
+   <div style="display:flex;gap:8px"><button class="btn" id="qsaveb" data-t="qvsave"></button><button class="btn ghost" id="qcancelb" data-t="cancel"></button></div>
+  </div>
+  <div class="err" id="qerr" hidden></div>
+  <div class="tw"><table><thead><tr><th data-t="v_time"></th><th data-t="qv_vendor"></th><th data-t="qv_tech"></th><th data-t="qv_work"></th><th data-t="r_note"></th><th></th></tr></thead><tbody id="frows"></tbody></table></div>
+ </div>
+ <div class="card" id="pgPpm" hidden>
+  <div class="ch top"><div><h2 data-t="nt"></h2><p data-t="nd"></p></div><button class="btn" id="naddb" data-t="nadd"></button></div>
+  <div class="form" id="nform" hidden>
+   <label><span data-t="n_task"></span><input id="ntask"></label>
+   <label><span data-t="n_asset"></span><input id="nasset"></label>
+   <label><span data-t="n_freq"></span><select id="nfreq"><option value="d1" data-t="n_d1"></option><option value="d7" data-t="n_d7"></option><option value="m1" data-t="n_m1"></option><option value="m3" data-t="n_m3"></option><option value="m6" data-t="n_m6"></option><option value="m12" data-t="n_m12"></option><option value="wk" data-t="n_wk"></option></select></label>
+   <div class="dayrow" id="ndays" hidden><span data-t="n_days"></span><label><input type="checkbox" value="6"><span data-t="wd6"></span></label><label><input type="checkbox" value="0"><span data-t="wd0"></span></label><label><input type="checkbox" value="1"><span data-t="wd1"></span></label><label><input type="checkbox" value="2"><span data-t="wd2"></span></label><label><input type="checkbox" value="3"><span data-t="wd3"></span></label><label><input type="checkbox" value="4"><span data-t="wd4"></span></label><label><input type="checkbox" value="5"><span data-t="wd5"></span></label></div>
+   <label><span data-t="n_last"></span><input id="nlast" type="date"></label>
+   <label><span data-t="to"></span><select id="nto"></select></label>
+   <label id="nsitel"><span data-t="b_site2"></span><select id="nsite"><option value="" data-t="b_cur"></option><option value="CFC3">CFC3</option><option value="CFC4">CFC4</option><option value="both" data-t="b_both"></option></select></label>
+   <label style="grid-column:1/-1"><span data-t="n_chk"></span><textarea id="nchk" rows="4"></textarea></label>
+   <div style="display:flex;gap:8px"><button class="btn" id="nsaveb" data-t="nsave"></button><button class="btn ghost" id="ncancelb" data-t="cancel"></button></div>
+  </div>
+  <div class="err" id="nerr" hidden></div>
+  <div class="form" id="nbulk"><label><span data-t="b_to"></span><select id="nbto"></select></label><label><span data-t="b_site2"></span><select id="nbsite"><option value="" data-t="b_cur"></option><option value="CFC3">CFC3</option><option value="CFC4">CFC4</option><option value="both" data-t="b_both"></option></select></label><label><span data-t="b_sched"></span><select id="nbfreq"><option value="" data-t="b_keep"></option><option value="d1" data-t="n_d1"></option><option value="d7" data-t="n_d7"></option><option value="m1" data-t="n_m1"></option><option value="wk" data-t="n_wk"></option></select></label><div class="dayrow" id="nbdays" hidden><span data-t="n_days"></span><label><input type="checkbox" value="6"><span data-t="wd6"></span></label><label><input type="checkbox" value="0"><span data-t="wd0"></span></label><label><input type="checkbox" value="1"><span data-t="wd1"></span></label><label><input type="checkbox" value="2"><span data-t="wd2"></span></label><label><input type="checkbox" value="3"><span data-t="wd3"></span></label><label><input type="checkbox" value="4"><span data-t="wd4"></span></label><label><input type="checkbox" value="5"><span data-t="wd5"></span></label></div><div><button class="btn" id="nbgo" data-t="b_go"></button></div><label><span data-t="b_site"></span><select id="nisite"><option value="" data-t="b_cur"></option><option value="CFC3">CFC3</option><option value="CFC4">CFC4</option><option value="both" data-t="b_both"></option></select></label><div><button class="btn ghost" id="nimp" data-t="b_impn"></button></div></div>
+  <div class="tw"><table><thead><tr><th><input type="checkbox" id="nall"></th><th data-t="n_task"></th><th data-t="n_asset"></th><th data-t="n_freq"></th><th data-t="n_last"></th><th data-t="n_next"></th><th data-t="n_status"></th><th data-t="to"></th><th data-t="n_chkh"></th><th></th></tr></thead><tbody id="nrows"></tbody></table></div>
+ </div>
+ <div class="card" id="pgRate" hidden>
+  <div class="ch top"><div><h2 data-t="kt"></h2><p data-t="kd"></p></div><button class="btn" id="kaddb" data-t="kadd"></button></div>
+  <div class="form" id="kform" hidden>
+   <label><span data-t="k_date"></span><input id="kdate" type="date"></label>
+   <label><span data-t="k_tech"></span><input id="ktech"></label>
+   <label><span data-t="k_job"></span><input id="kjob"></label>
+   <label><span data-t="k_rate"></span><select id="krate"><option value="5">5 ★</option><option value="4">4 ★</option><option value="3">3 ★</option><option value="2">2 ★</option><option value="1">1 ★</option></select></label>
+   <label><span data-t="r_note"></span><input id="knote"></label>
+   <div style="display:flex;gap:8px"><button class="btn" id="ksaveb" data-t="ksave"></button><button class="btn ghost" id="kcancelb" data-t="cancel"></button></div>
+  </div>
+  <div class="err" id="kerr" hidden></div>
+  <div class="ch" id="kavg" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+  <div class="tw"><table><thead><tr><th data-t="k_date"></th><th data-t="k_tech"></th><th data-t="k_job"></th><th data-t="k_rate"></th><th data-t="r_note"></th><th></th></tr></thead><tbody id="krows"></tbody></table></div>
+ </div>
+ <div class="card" id="pgDay" hidden>
+  <div class="ch top"><div><h2 data-t="nav_d"></h2><p data-t="dd"></p></div><button class="btn" id="daddb" data-t="dadd"></button></div>
+  <div class="form" id="dform" hidden>
+   <label><span data-t="d_date"></span><input id="ddate" type="date"></label>
+   <label><span data-t="d_task"></span><input id="dtask"></label>
+   <label><span data-t="to"></span><select id="dto"></select></label>
+   <label><span data-t="r_note"></span><input id="dnote"></label>
+   <div style="display:flex;gap:8px"><button class="btn" id="dsaveb" data-t="dsave"></button><button class="btn ghost" id="dcancelb" data-t="cancel"></button></div>
+  </div>
+  <div class="err" id="derr" hidden></div>
+  <div class="tw"><table><thead><tr><th data-t="d_date"></th><th data-t="d_task"></th><th data-t="d_who"></th><th data-t="r_note"></th><th data-t="d_status"></th><th></th></tr></thead><tbody id="drows"></tbody></table></div>
+ </div>
+ <div class="card" id="pgSet" hidden>
+  <div class="ch top"><div><h2 data-t="st"></h2><p data-t="sd"></p></div><button class="btn" id="saddb" data-t="sadd"></button></div>
+  <div class="form" id="sform" hidden>
+   <label><span data-t="s_name"></span><input id="sname"></label>
+   <label><span data-t="s_phone"></span><input id="sphone" type="tel" dir="ltr" placeholder="01xxxxxxxxx"></label>
+   <label><span data-t="s_mail"></span><input id="smail" type="email" dir="ltr"></label>
+   <label><span data-t="s_role"></span><select id="srole"><option value="tech" data-t="s_tech"></option><option value="mgr" data-t="s_mgr"></option></select></label>
+   <label><span data-t="s_site"></span><select id="ssite"><option value="CFC3">CFC3</option><option value="CFC4">CFC4</option><option value="all" data-t="s_all"></option></select></label>
+   <div id="sperms" style="grid-column:1/-1;display:flex;gap:14px;flex-wrap:wrap"></div>
+   <div style="display:flex;gap:8px"><button class="btn" id="ssaveb" data-t="ssave"></button><button class="btn ghost" id="scancelb" data-t="cancel"></button></div>
+  </div>
+  <div class="err" id="serr" hidden></div>
+  <div class="tw"><table><thead><tr><th data-t="s_name"></th><th data-t="s_phone"></th><th data-t="s_mail"></th><th data-t="s_role"></th><th data-t="s_site"></th><th data-t="s_perm"></th><th></th></tr></thead><tbody id="srows"></tbody></table></div>
+ </div>
+ <div class="card" id="pgAst" hidden>
+   <div class="ch top"><div><h2 data-t="nav_as"></h2><p data-t="asd"></p></div><button class="btn" id="asadd" data-t="asnew"></button></div>
+   <div class="form" id="asform" hidden><label><span data-t="as_code"></span><input id="as_code"></label><label><span data-t="as_name"></span><input id="as_name"></label><label><span data-t="as_cat"></span><input id="as_cat"></label><label><span data-t="as_loc"></span><input id="as_loc"></label><label><span data-t="as_sn"></span><input id="as_sn"></label><label><span data-t="as_date"></span><input type="date" id="as_date"></label><label><span data-t="n_status"></span><select id="as_st"><option value="ok" data-t="as_ok"></option><option value="fix" data-t="as_fix"></option><option value="off" data-t="as_off"></option></select></label><div style="display:flex;gap:8px"><button class="btn" id="assave" data-t="save_a"></button><button class="btn ghost" id="ascancel" data-t="cancel"></button></div></div>
+   <div class="ctl"><select id="ascat"></select><span id="ascount"></span><button class="btn ghost" id="asmore" hidden></button></div>
+  <div class="tw"><table><thead><tr><th data-t="as_code"></th><th data-t="as_name"></th><th data-t="as_cat"></th><th data-t="as_loc"></th><th data-t="n_status"></th><th></th></tr></thead><tbody id="asrows"></tbody></table></div>
+  </div>
+  <div class="card" id="pgAtt" hidden>
+   <div class="ch top"><div><h2 data-t="nav_at"></h2><p data-t="atd"></p></div><input type="date" id="atdate"></div>
+   <p id="atsum" style="padding:0 16px"></p>
+   <div class="tw"><table><thead><tr><th data-t="s_name"></th><th data-t="at_in"></th><th data-t="at_out"></th><th data-t="n_status"></th><th></th></tr></thead><tbody id="atrows"></tbody></table></div>
+  </div>
+  <div class="card" id="pgTeam" hidden>
+   <div class="ch top"><div><h2 data-t="nav_tm"></h2><p data-t="tmd"></p></div></div>
+   <div class="form" id="tmform" hidden><b id="tmname"></b><label><span data-t="tm_job"></span><input id="tmjob"></label><label><span data-t="tm_code"></span><input id="tmcode"></label><label><span data-t="c_shift"></span><select id="tmshift"><option value="">—</option><option value="صباحي" data-t="sh1"></option><option value="مسائي" data-t="sh2"></option><option value="ليلي" data-t="sh3"></option></select></label><label><span data-t="tm_hire"></span><input type="date" id="tmhire"></label><div style="display:flex;gap:8px"><button class="btn" id="tmsave" data-t="save_a"></button><button class="btn ghost" id="tmcancel" data-t="cancel"></button></div></div>
+   <div class="tw"><table><thead><tr><th data-t="s_name"></th><th data-t="s_phone"></th><th data-t="tm_job"></th><th data-t="tm_code"></th><th data-t="c_shift"></th><th data-t="tm_hire"></th><th data-t="s_site"></th><th></th></tr></thead><tbody id="tmrows"></tbody></table></div>
+  </div>
+<div class="card" id="pgChk" hidden>
+  <div class="ch top"><div><h2 data-t="ct"></h2><p data-t="cd"></p></div><a class="btn" href="technician.html" style="text-decoration:none" data-t="copen"></a></div>
+  <div class="form"><label><span data-t="c_item"></span><input id="ctext"></label><label><span data-t="c_shift"></span><select id="cshift"><option value="all" data-t="c_allsh"></option><option value="صباحي" data-t="sh1"></option><option value="مسائي" data-t="sh2"></option><option value="ليلي" data-t="sh3"></option></select></label><label><span data-t="s_site"></span><select id="csite"><option value="all" data-t="s_all"></option><option>CFC3</option><option>CFC4</option></select></label><button class="btn" id="cadd" data-t="c_additem"></button></div>
+  <div class="tw"><table><tbody id="crows"></tbody></table></div>
+ </div>
+</div>
+</main>
+</div>
+<script>
+const T={
+en:{tag:"Facility management",g1:"Dashboard",g2:"Assets",g3:"Maintenance",g4:"Administration",overview:"Overview",assets:"Assets",archived:"Archived assets",transfers:"Transfers",imex:"Imports & exports",pm:"Preventive maintenance",users:"Users & permissions",crumb:"Maintenance › Preventive maintenance",search:"Search this table…",s1:"Due today",s1d:"Needs attention",s2:"Overdue",s2d:"Past due time",s3:"Completed",s3d:"Completed jobs",s4:"Unassigned assets",s4d:"Not on any schedule",jobs:"Maintenance jobs",jobsd:"Jobs created daily from your schedules.",sj:"Search jobs",anyStatus:"Any status",anyPri:"Any priority",allFac:"All facilities",anyAss:"Any assignee",empty:"No jobs yet. Add facilities, assets and schedules to see jobs here.",
+tabs:["Jobs","Schedules","Form templates","Unassigned assets"],cols:["Job","Asset","Schedule","Facility","Due","Assigned to","Status","Priority"],lang:"العربية"},
+ar:{tag:"إدارة المرافق",g1:"لوحة التحكم",g2:"الأصول",g3:"الصيانة",g4:"الإدارة",overview:"نظرة عامة",assets:"الأصول",archived:"الأصول المؤرشفة",transfers:"التحويلات",imex:"الاستيراد والتصدير",pm:"الصيانة الدورية",users:"المستخدمون والصلاحيات",crumb:"الصيانة ‹ الصيانة الدورية",search:"ابحث في الجدول…",s1:"مستحقة اليوم",s1d:"تحتاج انتباه",s2:"متأخرة",s2d:"تجاوزت موعدها",s3:"مكتملة",s3d:"مهام منجزة",s4:"أصول بدون جدول",s4d:"غير مضافة لأي جدول",jobs:"مهام الصيانة",jobsd:"مهام تُنشأ يومياً من الجداول.",sj:"ابحث في المهام",anyStatus:"أي حالة",anyPri:"أي أولوية",allFac:"كل المواقع",anyAss:"أي مسؤول",empty:"لا توجد مهام بعد. أضف المواقع والأصول والجداول لتظهر المهام هنا.",
+tabs:["المهام","الجداول","قوالب الفورمات","أصول بدون جدول"],cols:["المهمة","الأصل","الجدول","الموقع","الاستحقاق","المسؤول","الحالة","الأولوية"],lang:"English"}};
+Object.assign(T.en,{crumb:"Inventory › Materials",pm:"Materials",mt:"Materials",md:"Spare parts and consumables for this facility.",add:"Add material",c_code:"Code",c_name:"Name",c_unit:"Unit",c_qty:"Quantity",c_min:"Minimum",c_status:"Stock",p_code:"e.g. MAT-001",p_name:"e.g. Air filter 24x24",u_pcs:"Pieces",u_box:"Box",u_m:"Meter",u_kg:"Kg",u_l:"Liter",save:"Save material",cancel:"Cancel",low:"Low stock",ok:"In stock",del:"Delete",edit:"Edit",sure:"Confirm delete?",mempty:"No materials yet for",err:"Enter a code and a name. Codes must be unique within the facility."});
+Object.assign(T.ar,{crumb:"المخزون ‹ المواد",pm:"المواد",mt:"المواد",md:"قطع الغيار والمستهلكات الخاصة بهذا الموقع.",add:"إضافة مادة",c_code:"الكود",c_name:"الاسم",c_unit:"الوحدة",c_qty:"الكمية",c_min:"الحد الأدنى",c_status:"المخزون",p_code:"مثال: MAT-001",p_name:"مثال: فلتر تكييف 24×24",u_pcs:"قطعة",u_box:"علبة",u_m:"متر",u_kg:"كجم",u_l:"لتر",save:"حفظ المادة",cancel:"إلغاء",low:"مخزون منخفض",ok:"متوفر",del:"حذف",edit:"تعديل",sure:"تأكيد الحذف؟",mempty:"لا توجد مواد بعد في",err:"اكتب الكود والاسم. الكود لازم يكون غير مكرر داخل الموقع."});
+const $=id=>document.getElementById(id);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const norm=s=>String(s).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"").replace(/^(00)?20(?=1\d{9}$)/,"0");
+const uname=p=>!p?T[L].unassigned:(U.find(u=>u.phone==p)||{}).name||p;
+function fillTo(id,sel){const e=$(id);e.innerHTML=`<option value="">${T[L].unassigned}</option>`+U.filter(u=>u.phone&&(u.site=="all"||u.site==F||u.phone==sel)).map(u=>`<option value="${esc(u.phone)}">${esc(u.name)}</option>`).join("");e.value=sel||""}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let F="CFC3",M={CFC3:[],CFC4:[]};
+try{const s=JSON.parse(localStorage.getItem("fm-materials"));if(s&&s.CFC3&&s.CFC4)M=s}catch(e){}
+const save=()=>{try{localStorage.setItem("fm-materials",JSON.stringify(M))}catch(e){}};
+function draw(){const t=T[L],r=M[F];page(t);["nto","dto","ato","nbto","abto"].forEach(i=>fillTo(i,$(i).value));drawA(t);drawR(t);drawV(t);drawF(t);drawN(t);drawK(t);drawD(t);drawS(t);drawC();drawAs(t);drawAt(t);drawTm(t);$("fac").style.display=["set","home","att","team"].includes(P)?"none":"";
+$("fac").innerHTML=["CFC3","CFC4"].map(f=>`<button class="tab ${f==F?"on":""}" data-f="${f}">${f}<em>${(P=="set"?{CFC3:[],CFC4:[]}:P=="day"?D:P=="mat"?M:P=="read"?R:P=="vis"?V:P=="fire"?Q:P=="rate"?K:P=="ast"?AST:N)[f].length}</em></button>`).join("");
+document.querySelectorAll("#fac .tab").forEach(b=>b.onclick=()=>{F=b.dataset.f;closeM();closeN();closeA();draw()});
+$("mrows").innerHTML=r.length?r.map((m,i)=>`<tr><td>${esc(m.code)}</td><td><b>${esc(m.name)}</b></td><td>${t["u_"+m.unit]}</td><td>${m.qty}</td><td>${m.min}</td><td><span class="badge ${m.qty<=m.min?"b-late":"b-done"}">${m.qty<=m.min?t.low:t.ok}</span></td><td><button class="link edit" data-e="${i}">${t.edit}</button><button class="link" data-d="${i}">${t.del}</button></td></tr>`).join(""):`<tr><td colspan="7" class="empty">${t.mempty} ${F}.</td></tr>`;
+document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{if(!sure(b,t))return;M[F].splice(+b.dataset.d,1);closeM();save();draw()});
+document.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{const m=M[F][E=+b.dataset.e];$("fcode").value=m.code;$("fname").value=m.name;$("funit").value=m.unit;$("fqty").value=m.qty;$("fmin").value=m.min;$("err").hidden=true;$("form").hidden=false;$("fqty").focus();$("fqty").select()});
+filter()}
+let E=null;
+function closeM(){E=null;$("fcode").value=$("fname").value="";$("fqty").value=$("fmin").value=0;$("funit").value="pcs";$("form").hidden=true;$("err").hidden=true}
+function sure(b,t){if(b.dataset.ok)return true;b.dataset.ok=1;b.textContent=t.sure;b.onblur=()=>{delete b.dataset.ok;b.textContent=t.del};b.focus();return false}
+function filter(){const i=document.querySelector(".search input"),q=i.value.trim().toLowerCase();document.querySelectorAll("#asrows tr,#mrows tr,#rrows tr,#arows tr,#vrows tr,#frows tr,#nrows tr,#krows tr,#drows tr,#srows tr").forEach(r=>r.hidden=!!q&&!r.querySelector(".empty")&&![...r.cells].slice(0,-1).some(c=>c.textContent.toLowerCase().includes(q)))}
+document.querySelector(".search input").oninput=filter;
+$("addb").onclick=()=>{closeM();$("form").hidden=false;$("fcode").focus()};
+$("cancelb").onclick=closeM;
+$("saveb").onclick=()=>{const code=$("fcode").value.trim(),name=$("fname").value.trim();
+if(!code||!name||M[F].some((m,i)=>i!==E&&m.code.toLowerCase()==code.toLowerCase())){$("err").textContent=T[L].err;$("err").hidden=false;return}
+const item={code,name,unit:$("funit").value,qty:Math.max(0,+$("fqty").value||0),min:Math.max(0,+$("fmin").value||0)};
+if(E===null)M[F].push(item);else M[F][E]=item;
+save();closeM();draw()};
+Object.assign(T.en,{nav_r:"Readings",rt:"Readings",rd:"Meter and sheet readings recorded for this facility.",radd:"Add reading",r_point:"Point / meter",r_value:"Value",r_unit:"Unit",r_time:"Date & time",r_note:"Notes",rsave:"Save reading",rempty:"No readings yet for",rerr:"Enter a point name and a value.",crumbR:"Operations › Readings",p_point:"e.g. Main electricity meter",p_unit:"kWh"});
+Object.assign(T.ar,{nav_r:"القراءات",rt:"القراءات",rd:"قراءات العدادات والشيتات المسجلة لهذا الموقع.",radd:"إضافة قراءة",r_point:"النقطة / العداد",r_value:"القيمة",r_unit:"الوحدة",r_time:"التاريخ والوقت",r_note:"ملاحظات",rsave:"حفظ القراءة",rempty:"لا توجد قراءات بعد في",rerr:"اكتب اسم النقطة والقيمة.",crumbR:"التشغيل ‹ القراءات",p_point:"مثال: عداد الكهرباء الرئيسي",p_unit:"kWh"});
+let P="home",R={CFC3:[],CFC4:[]};
+try{const s=JSON.parse(localStorage.getItem("fm-readings"));if(s&&s.CFC3&&s.CFC4)R=s}catch(e){}
+const saveR=()=>{try{localStorage.setItem("fm-readings",JSON.stringify(R))}catch(e){}};
+const nowL=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16);
+function page(t){$("pgHome").hidden=P!="home";$("pgMat").hidden=P!="mat";$("pgRead").hidden=$("pgAsg").hidden=P!="read";$("pgVis").hidden=P!="vis";$("pgFire").hidden=P!="fire";$("pgPpm").hidden=P!="ppm";$("pgRate").hidden=P!="rate";$("pgAtt").hidden=P!="att";$("pgAst").hidden=P!="ast";$("pgTeam").hidden=P!="team";$("pgDay").hidden=P!="day";$("pgSet").hidden=P!="set";$("pgChk").hidden=P!="set";
+document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("on",b.dataset.pg==P));
+document.querySelector(".crumb").textContent=P=="home"?t.crumbH:P=="set"?t.crumbS:P=="day"?t.crumbD:P=="mat"?t.crumb:P=="read"?t.crumbR:P=="vis"?t.crumbV:P=="fire"?t.crumbQ:P=="rate"?t.crumbK:P=="ast"?t.crumbAs:P=="att"?t.crumbAt:P=="team"?t.crumbTm:t.crumbN;
+document.querySelector("h1").textContent=P=="home"?t.nav_h:P=="set"?t.nav_s:P=="day"?t.nav_d:P=="mat"?t.pm:P=="read"?t.rt:P=="vis"?t.vt:P=="fire"?t.qt:P=="rate"?t.kt:P=="ast"?t.nav_as:P=="att"?t.nav_at:P=="team"?t.nav_tm:t.nt}
+function drawR(t){const r=R[F];
+$("rrows").innerHTML=r.length?r.map((x,i)=>`<tr><td>${esc(x.time.replace("T"," "))}</td><td><b>${esc(x.point)}</b></td><td>${esc(x.val)}</td><td>${esc(x.unit)}</td><td>${esc(x.note)}</td><td><button class="link" data-rd="${i}">${t.del}</button></td></tr>`).join(""):`<tr><td colspan="6" class="empty">${t.rempty} ${F}.</td></tr>`;
+document.querySelectorAll("[data-rd]").forEach(b=>b.onclick=()=>{if(!sure(b,t))return;R[F].splice(+b.dataset.rd,1);saveR();draw()})}
+document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>{P=b.dataset.pg;draw()});
+$("raddb").onclick=()=>{$("rtime").value=nowL();$("rform").hidden=false;$("rpoint").focus()};
+$("rcancelb").onclick=()=>{$("rform").hidden=true;$("rerr").hidden=true};
+$("rsaveb").onclick=()=>{const point=$("rpoint").value.trim(),v=$("rval").value;
+if(!point||v===""){$("rerr").textContent=T[L].rerr;$("rerr").hidden=false;return}
+R[F].unshift({point,val:v,unit:$("runit").value.trim(),time:$("rtime").value||nowL(),note:$("rnote").value.trim()});saveR();
+["rpoint","rval","runit","rnote"].forEach(i=>$(i).value="");$("rerr").hidden=true;$("rform").hidden=true;draw()};
+Object.assign(T.en,{nav_v:"Vendor visits",vt:"Vendor visits",vd:"Vendor and contractor visits to this facility.",vadd:"Add visit",v_time:"Date & time",v_vendor:"Vendor",v_tech:"Technician",v_work:"Work done",vsave:"Save visit",vempty:"No vendor visits yet for",verr:"Enter the vendor name and the work done.",crumbV:"Operations › Vendor visits"});
+Object.assign(T.ar,{nav_v:"زيارات الفيندور",vt:"زيارات الفيندور",vd:"زيارات الموردين والمقاولين لهذا الموقع.",vadd:"إضافة زيارة",v_time:"التاريخ والوقت",v_vendor:"الفيندور",v_tech:"الفني",v_work:"الشغل المنفذ",vsave:"حفظ الزيارة",vempty:"لا توجد زيارات بعد في",verr:"اكتب اسم الفيندور والشغل المنفذ.",crumbV:"التشغيل ‹ زيارات الفيندور"});
+let V={CFC3:[],CFC4:[]};
+try{const s=JSON.parse(localStorage.getItem("fm-visits"));if(s&&s.CFC3&&s.CFC4)V=s}catch(e){}
+const saveV=()=>{try{localStorage.setItem("fm-visits",JSON.stringify(V))}catch(e){}};
+function drawV(t){const r=V[F];
+$("vrows").innerHTML=r.length?r.map((x,i)=>`<tr><td>${esc(x.time.replace("T"," "))}</td><td><b>${esc(x.vendor)}</b></td><td>${esc(x.tech)}</td><td>${esc(x.work)}</td><td>${esc(x.note)}</td><td><button class="link" data-vd="${i}">${t.del}</button></td></tr>`).join(""):`<tr><td colspan="6" class="empty">${t.vempty} ${F}.</td></tr>`;
+document.querySelectorAll("[data-vd]").forEach(b=>b.onclick=()=>{if(!sure(b,t))return;V[F].splice(+b.dataset.vd,1);saveV();draw()})}
+$("vaddb").onclick=()=>{$("vtime").value=nowL();$("vform").hidden=false;$("vvendor").focus()};
+$("vcancelb").onclick=()=>{$("vform").hidden=true;$("verr").hidden=true};
+$("vsaveb").onclick=()=>{const vendor=$("vvendor").value.trim(),work=$("vwork").value.trim();
+if(!vendor||!work){$("verr").textContent=T[L].verr;$("verr").hidden=false;return}
+V[F].unshift({vendor,work,tech:$("vtech").value.trim(),time:$("vtime").value||nowL(),note:$("vnote").value.trim()});saveV();
+["vvendor","vtech","vwork","vnote"].forEach(i=>$(i).value="");$("verr").hidden=true;$("vform").hidden=true;draw()};
+Object.assign(T.en,{nav_q:"Fire visits",qt:"Fire visits",qvt:"Fire visits",qvd:"Fire system inspection and maintenance visits to this facility.",qvadd:"Add visit",qv_vendor:"Company",qv_tech:"Inspector",qv_work:"System checked / work done",qvsave:"Save visit",qvempty:"No fire visits yet for",qverr:"Enter the company name and the work done.",crumbQ:"Operations › Fire visits"});
+Object.assign(T.ar,{nav_q:"زيارات الفاير",qt:"زيارات الفاير",qvt:"زيارات الفاير",qvd:"زيارات فحص وصيانة أنظمة الحريق لهذا الموقع.",qvadd:"إضافة زيارة",qv_vendor:"الشركة",qv_tech:"الفاحص",qv_work:"النظام المفحوص / الشغل المنفذ",qvsave:"حفظ الزيارة",qvempty:"لا توجد زيارات فاير بعد في",qverr:"اكتب اسم الشركة والشغل المنفذ.",crumbQ:"التشغيل ‹ زيارات الفاير"});
+let Q={CFC3:[],CFC4:[]};
+try{const s=JSON.parse(localStorage.getItem("fm-fire"));if(s&&s.CFC3&&s.CFC4)Q=s}catch(e){}
+const saveF=()=>{try{localStorage.setItem("fm-fire",JSON.stringify(Q))}catch(e){}};
+function drawF(t){const r=Q[F];
+$("frows").innerHTML=r.length?r.map((x,i)=>`<tr><td>${esc(x.time.replace("T"," "))}</td><td><b>${esc(x.vendor)}</b></td><td>${esc(x.tech)}</td><td>${esc(x.work)}</td><td>${esc(x.note)}</td><td><button class="link" data-fd="${i}">${t.del}</button></td></tr>`).join(""):`<tr><td colspan="6" class="empty">${t.qvempty} ${F}.</td></tr>`;
+document.querySelectorAll("[data-fd]").forEach(b=>b.onclick=()=>{if(!sure(b,t))return;Q[F].splice(+b.dataset.fd,1);saveF();draw()})}
+$("qaddb").onclick=()=>{$("qtime").value=nowL();$("qform").hidden=false;$("qvendor").focus()};
+$("qcancelb").onclick=()=>{$("qform").hidden=true;$("qerr").hidden=true};
+$("qsaveb").onclick=()=>{const vendor=$("qvendor").value.trim(),work=$("qwork").value.trim();
+if(!vendor||!work){$("qerr").textContent=T[L].qverr;$("qerr").hidden=false;return}
+Q[F].unshift({vendor,work,tech:$("qtech").value.trim(),time:$("qtime").value||nowL(),note:$("qnote").value.trim()});saveF();
+["qvendor","qtech","qwork","qnote"].forEach(i=>$(i).value="");$("qerr").hidden=true;$("qform").hidden=true;draw()};
+Object.assign(T.en,{nav_n:"Preventive maintenance",nt:"Preventive maintenance",nd:"Recurring tasks and their next due dates for this facility.",nadd:"Add task",n_task:"Task",n_asset:"Asset",n_freq:"Frequency",n_last:"Last done",n_next:"Next due",n_status:"Status",n_d1:"Daily",n_d7:"Weekly",n_m1:"Monthly",n_m3:"Quarterly",n_m6:"Every 6 months",n_m12:"Yearly",nsave:"Save task",nlate:"Overdue",ntoday:"Due today",nok:"Scheduled",ndone:"Done today",nempty:"No maintenance tasks yet for",nerr:"Enter the task, the asset and the date it was last done.",crumbN:"Maintenance › Preventive maintenance"});
+Object.assign(T.ar,{nav_n:"الصيانة الدورية",nt:"الصيانة الدورية",nd:"المهام المتكررة ومواعيدها الجاية لهذا الموقع.",nadd:"إضافة مهمة",n_task:"المهمة",n_asset:"الأصل",n_freq:"التكرار",n_last:"آخر تنفيذ",n_next:"الميعاد الجاي",n_status:"الحالة",n_d1:"يومي",n_d7:"أسبوعي",n_m1:"شهري",n_m3:"ربع سنوي",n_m6:"كل 6 شهور",n_m12:"سنوي",nsave:"حفظ المهمة",nlate:"متأخرة",ntoday:"مستحقة اليوم",nok:"مجدولة",ndone:"تمت النهارده",nempty:"لا توجد مهام صيانة بعد في",nerr:"اكتب المهمة والأصل وتاريخ آخر تنفيذ.",crumbN:"الصيانة ‹ الصيانة الدورية"});
+Object.assign(T.ar,{n_wk:"أيام معينة",n_days:"الأيام:",wd0:"الأحد",wd1:"الاثنين",wd2:"الثلاثاء",wd3:"الأربعاء",wd4:"الخميس",wd5:"الجمعة",wd6:"السبت",n_dayserr:"اختار يوم واحد على الأقل."});
+Object.assign(T.en,{n_wk:"Specific days",n_days:"Days:",wd0:"Sun",wd1:"Mon",wd2:"Tue",wd3:"Wed",wd4:"Thu",wd5:"Fri",wd6:"Sat",n_dayserr:"Pick at least one day."});
+const fdesc=(x,t)=>x.freq=="wk"?[6,0,1,2,3,4,5].filter(d=>(x.days||[]).map(Number).includes(d)).map(d=>t["wd"+d]).join(" · ")||t.n_wk:t["n_"+x.freq];
+const dayUI=(p,days)=>{const on=$(p+"freq").value=="wk";$(p+"days").hidden=!on;document.querySelectorAll("#"+p+"days input").forEach(c=>c.checked=on&&(days||[]).map(Number).includes(+c.value))};
+const pickDays=p=>[...document.querySelectorAll("#"+p+"days input:checked")].map(c=>+c.value);
+$("nfreq").onchange=()=>dayUI("n",[]);$("afreq").onchange=()=>dayUI("a",[]);
+let N={CFC3:[],CFC4:[]};
+try{const s=JSON.parse(localStorage.getItem("fm-ppm"));if(s&&s.CFC3&&s.CFC4)N=s}catch(e){}
+const saveN=()=>{try{localStorage.setItem("fm-ppm",JSON.stringify(N))}catch(e){}};
+const nextDue=(last,f,days)=>{const [y,m,d]=last.split("-").map(Number);
+if(f=="wk"){const ds=(days&&days.length?days:[0,1,2,3,4,5,6]).map(Number);for(let i=1;i<=7;i++){const z=new Date(Date.UTC(y,m-1,d+i));if(ds.includes(z.getUTCDay()))return z.toISOString().slice(0,10)}}
+const n=+f.slice(1);
+const x=f[0]=="d"?new Date(Date.UTC(y,m-1,d+n)):new Date(Date.UTC(y,m-1+n,Math.min(d,new Date(Date.UTC(y,m+n,0)).getUTCDate())));
+return x.toISOString().slice(0,10)};
+function drawN(t){const today=nowL().slice(0,10),r=N[F];r.sort((a,b)=>nextDue(a.last,a.freq,a.days).localeCompare(nextDue(b.last,b.freq,b.days)));
+$("nrows").innerHTML=r.length?r.map((x,i)=>{const n=nextDue(x.last,x.freq,x.days);return `<tr><td><input type="checkbox" class="nsel" data-i="${x.id}"></td><td><b>${esc(x.task)}</b></td><td>${esc(x.asset)}</td><td>${fdesc(x,t)}</td><td>${x.last}</td><td>${n}</td><td><span class="badge ${n<=today?"b-late":"b-done"}">${n<today?t.nlate:n==today?t.ntoday:t.nok}</span></td><td>${esc(uname(x.to))}</td><td>${(x.checklist||[]).length}</td><td><button class="link edit" data-nok="${i}">${t.ndone}</button><button class="link edit" data-ne="${x.id}">${t.edit}</button><button class="link" data-nd="${i}">${t.del}</button></td></tr>`}).join(""):`<tr><td colspan="10" class="empty">${t.nempty} ${F}.</td></tr>`;
+document.querySelectorAll("[data-nok]").forEach(b=>b.onclick=()=>{N[F][+b.dataset.nok].last=today;saveN();draw()});
+document.querySelectorAll("[data-ne]").forEach(b=>b.onclick=()=>{const x=N[F].find(y=>y.id==b.dataset.ne);NE=x.id;$("nsitel").hidden=true;$("ntask").value=x.task;$("nasset").value=x.asset;$("nfreq").value=x.freq;dayUI("n",x.days);$("nlast").value=x.last;fillTo("nto",x.to);$("nchk").value=(x.checklist||[]).join("\n");$("nerr").hidden=true;$("nform").hidden=false;$("ntask").focus()});
+document.querySelectorAll("[data-nd]").forEach(b=>b.onclick=()=>{if(!sure(b,t))return;N[F].splice(+b.dataset.nd,1);saveN();draw()})}
+$("naddb").onclick=()=>{closeN();$("nlast").value=nowL().slice(0,10);$("nform").hidden=false;$("ntask").focus()};
+let NE=null;
+function closeN(){NE=null;$("nsitel").hidden=false;$("nsite").value="";["ntask","nasset","nchk","nto"].forEach(i=>$(i).value="");$("nfreq").value="d1";dayUI("n",[]);$("nerr").hidden=true;$("nform").hidden=true}
+$("ncancelb").onclick=closeN;
+$("nsaveb").onclick=()=>{const task=$("ntask").value.trim(),asset=$("nasset").value.trim(),last=$("nlast").value;
+if(!task||!asset||!last){$("nerr").textContent=T[L].nerr;$("nerr").hidden=false;return}
+const nd=pickDays("n");if($("nfreq").value=="wk"&&!nd.length){$("nerr").textContent=T[L].n_dayserr;$("nerr").hidden=false;return}
+const item={id:NE||uid(),task,asset,freq:$("nfreq").value,days:$("nfreq").value=="wk"?nd:undefined,last,to:$("nto").value,checklist:$("nchk").value.split("\n").map(x=>x.trim()).filter(Boolean)};
+const i=N[F].findIndex(x=>x.id==NE);if(i<0)sitesOf($("nsite").value).forEach(z=>N[z].push({...item,id:uid(),to:okTo(item.to,z)?item.to:""}));else N[F][i]=item;saveN();closeN();draw()};
+Object.assign(T.en,{nav_k:"Technician ratings",kt:"Technician ratings",kd:"Rate technicians after each job. Averages are per facility.",kadd:"Add rating",k_date:"Date",k_tech:"Technician",k_job:"Job",k_rate:"Rating",ksave:"Save rating",kempty:"No ratings yet for",kerr:"Enter the technician name and the job.",crumbK:"Team › Technician ratings"});
+Object.assign(T.ar,{nav_k:"تقييم الفنيين",kt:"تقييم الفنيين",kd:"قيّم الفني بعد كل شغلانة. المتوسط محسوب لكل موقع.",kadd:"إضافة تقييم",k_date:"التاريخ",k_tech:"الفني",k_job:"الشغلانة",k_rate:"التقييم",ksave:"حفظ التقييم",kempty:"لا توجد تقييمات بعد في",kerr:"اكتب اسم الفني والشغلانة.",crumbK:"الفريق ‹ تقييم الفنيين"});
+let K={CFC3:[],CFC4:[]};
+try{const s=JSON.parse(localStorage.getItem("fm-ratings"));if(s&&s.CFC3&&s.CFC4)K=s}catch(e){}
+const saveK=()=>{try{localStorage.setItem("fm-ratings",JSON.stringify(K))}catch(e){}};
+function drawK(t){const r=K[F],a=new Map();
+r.forEach(x=>{const k=x.tech.toLowerCase(),v=a.get(k)||{name:x.tech,sum:0,n:0};v.sum+=x.rate;v.n++;a.set(k,v)});
+$("kavg").hidden=!r.length;$("kavg").style.display=r.length?"flex":"none";
+$("kavg").innerHTML=[...a.values()].sort((x,y)=>y.sum/y.n-x.sum/x.n).map(v=>`<span class="badge b-done">${esc(v.name)}: ${(v.sum/v.n).toFixed(1)} ★ (${v.n})</span>`).join("");
+$("krows").innerHTML=r.length?r.map((x,i)=>`<tr><td>${esc(x.date)}</td><td><b>${esc(x.tech)}</b></td><td>${esc(x.job)}</td><td>${"★".repeat(x.rate)+"☆".repeat(5-x.rate)}</td><td>${esc(x.note)}</td><td><button class="link" data-kd="${i}">${t.del}</button></td></tr>`).join(""):`<tr><td colspan="6" class="empty">${t.kempty} ${F}.</td></tr>`;
+document.querySelectorAll("[data-kd]").forEach(b=>b.onclick=()=>{if(!sure(b,t))return;K[F].splice(+b.dataset.kd,1);saveK();draw()})}
+$("kaddb").onclick=()=>{$("kdate").value=nowL().slice(0,10);$("kform").hidden=false;$("ktech").focus()};
+$("kcancelb").onclick=()=>{$("kform").hidden=true;$("kerr").hidden=true};
+$("ksaveb").onclick=()=>{const tech=$("ktech").value.trim(),job=$("kjob").value.trim();
+if(!tech||!job){$("kerr").textContent=T[L].kerr;$("kerr").hidden=false;return}
+K[F].unshift({tech,job,rate:+$("krate").value,date:$("kdate").value||nowL().slice(0,10),note:$("knote").value.trim()});saveK();
+["ktech","kjob","knote"].forEach(i=>$(i).value="");$("krate").value="5";$("kerr").hidden=true;$("kform").hidden=true;draw()};
+Object.assign(T.en,{nav_d:"Daily tasks",crumbD:"Operations › Daily tasks",dd:"Daily work for this facility.",dadd:"Add task",dsave:"Save task",d_date:"Date",d_task:"Task",d_who:"Technician",d_status:"Status",done:"Done",todo:"Pending",dempty:"No tasks yet for",derr:"Enter the task."});
+Object.assign(T.ar,{nav_d:"الأعمال اليومية",crumbD:"التشغيل ‹ الأعمال اليومية",dd:"أعمال اليوم الخاصة بهذا الموقع.",dadd:"إضافة عمل",dsave:"حفظ العمل",d_date:"التاريخ",d_task:"العمل",d_who:"الفني",d_status:"الحالة",done:"تم",todo:"لسه",dempty:"لا توجد أعمال بعد في",derr:"اكتب العمل."});
+let D={CFC3:[],CFC4:[]};
+try{const s=JSON.parse(localStorage.getItem("fm-daily"));if(s&&s.CFC3&&s.CFC4)D=s}catch(e){}
+const saveD=()=>{try{localStorage.setItem("fm-daily",JSON.stringify(D))}catch(e){}};
+function drawD(t){const r=D[F];
+$("drows").innerHTML=r.length?r.map((x,i)=>`<tr><td>${esc(x.date)}</td><td><b>${esc(x.task)}</b></td><td>${esc(x.to?uname(x.to):x.who)}</td><td style="white-space:normal">${esc([x.note,x.result].filter(Boolean).join(" | "))}</td><td><button class="badge ${x.done?"b-done":"b-late"}" style="border:0;cursor:pointer;font-family:inherit" data-ds="${i}">${x.done?t.done:t.todo}</button></td><td><button class="link" data-dd="${i}">${t.del}</button></td></tr>`).join(""):`<tr><td colspan="6" class="empty">${t.dempty} ${F}.</td></tr>`;
+document.querySelectorAll("[data-ds]").forEach(b=>b.onclick=()=>{const x=D[F][+b.dataset.ds];x.done=!x.done;x.doneOn=x.done?nowL().slice(0,10):"";saveD();draw()});
+document.querySelectorAll("[data-dd]").forEach(b=>b.onclick=()=>{if(!sure(b,t))return;D[F].splice(+b.dataset.dd,1);saveD();draw()})}
+$("daddb").onclick=()=>{fillTo("dto","");$("ddate").value=nowL().slice(0,10);$("dform").hidden=false;$("dtask").focus()};
+$("dcancelb").onclick=()=>{$("dform").hidden=true;$("derr").hidden=true};
+$("dsaveb").onclick=()=>{const task=$("dtask").value.trim();
+if(!task){$("derr").textContent=T[L].derr;$("derr").hidden=false;return}
+D[F].unshift({id:uid(),date:$("ddate").value||nowL().slice(0,10),task,to:$("dto").value,who:$("dto").value?uname($("dto").value):"",note:$("dnote").value.trim(),done:false});saveD();
+["dtask","dto","dnote"].forEach(i=>$(i).value="");$("derr").hidden=true;$("dform").hidden=true;draw()};
+Object.assign(T.en,{nav_s:"Settings",crumbS:"Administration › Settings",st:"Users & permissions",sd:"Add users and choose what each one can open.",sadd:"Add user",ssave:"Save user",s_name:"Name",s_mail:"Email",s_role:"Role",s_tech:"Technician",s_mgr:"Manager",s_site:"Site",s_all:"All sites",s_perm:"Permissions",s_full:"Everything",s_none:"Nothing",sempty:"No users yet.",s_phone:"Mobile",serr:"Enter a name and a mobile number that is not already added. Email is optional."});
+Object.assign(T.ar,{nav_s:"الإعدادات",crumbS:"الإدارة ‹ الإعدادات",st:"المستخدمين والصلاحيات",sd:"ضيف المستخدمين وحدد كل واحد يفتح إيه.",sadd:"إضافة يوزر",ssave:"حفظ اليوزر",s_name:"الاسم",s_mail:"الإيميل",s_role:"الوظيفة",s_tech:"فني",s_mgr:"مدير",s_site:"الموقع",s_all:"كل المواقع",s_perm:"الصلاحيات",s_full:"كل حاجة",s_none:"مفيش",sempty:"لا يوجد مستخدمين بعد.",s_phone:"الموبايل",serr:"اكتب الاسم ورقم موبايل صحيح ومش مكرر. الإيميل اختياري."});
+const PG={mat:"mt",ppm:"nav_n",read:"nav_r",vis:"nav_v",fire:"nav_q",rate:"nav_k",day:"nav_d",ast:"nav_as",att:"nav_at",team:"nav_tm"};
+let U=[],UE=-1;
+try{const s=JSON.parse(localStorage.getItem("fm-users"));if(Array.isArray(s))U=s}catch(e){}
+const saveU=()=>{try{localStorage.setItem("fm-users",JSON.stringify(U))}catch(e){}};
+function permBoxes(sel){$("sperms").hidden=$("srole").value=="mgr";$("sperms").style.display=$("sperms").hidden?"none":"flex";
+$("sperms").innerHTML=Object.keys(PG).map(k=>`<label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" value="${k}" ${sel.includes(k)?"checked":""}>${T[L][PG[k]]}</label>`).join("")}
+const picked=()=>[...document.querySelectorAll("#sperms input:checked")].map(c=>c.value);
+function openU(i){UE=i;const u=U[i]||{name:"",phone:"",mail:"",role:"tech",site:"all",perms:["day","ppm"]};
+$("sname").value=u.name;$("sphone").value=u.phone||"";$("smail").value=u.mail;$("srole").value=u.role;$("ssite").value=u.site;permBoxes(u.perms);$("serr").hidden=true;$("sform").hidden=false;$("sname").focus()}
+function drawS(t){
+if(!$("sform").hidden)permBoxes(picked());
+$("srows").innerHTML=U.length?U.map((u,i)=>`<tr><td><b>${esc(u.name)}</b></td><td dir="ltr">${esc(u.phone||"—")}</td><td dir="ltr">${esc(u.mail)}</td><td>${u.role=="mgr"?t.s_mgr:t.s_tech}</td><td>${u.site=="all"?t.s_all:esc(u.site)}</td><td style="white-space:normal">${u.role=="mgr"?t.s_full:u.perms.map(k=>t[PG[k]]).join("، ")||t.s_none}</td><td><button class="link edit" data-se="${i}">${t.edit}</button><button class="link" data-sd="${i}">${t.del}</button></td></tr>`).join(""):`<tr><td colspan="7" class="empty">${t.sempty}</td></tr>`;
+document.querySelectorAll("[data-se]").forEach(b=>b.onclick=()=>openU(+b.dataset.se));
+document.querySelectorAll("[data-sd]").forEach(b=>b.onclick=()=>{if(!sure(b,T[L]))return;U.splice(+b.dataset.sd,1);UE=-1;$("sform").hidden=true;saveU();draw()})}
+$("saddb").onclick=()=>openU(-1);
+$("srole").onchange=()=>permBoxes(picked());
+$("scancelb").onclick=()=>{$("sform").hidden=true;$("serr").hidden=true};
+$("ssaveb").onclick=()=>{const name=$("sname").value.trim(),mail=$("smail").value.trim().toLowerCase(),phone=norm($("sphone").value);
+if(!name||!/^\d{10,15}$/.test(phone)||(mail&&!/^\S+@\S+\.\S+$/.test(mail))||U.some((u,i)=>i!=UE&&(u.phone==phone||(mail&&u.mail==mail)))){$("serr").textContent=T[L].serr;$("serr").hidden=false;return}
+const role=$("srole").value,u={...(U[UE]||{}),name,phone,mail,role,site:role=="mgr"?"all":$("ssite").value,perms:picked()};
+if(UE<0)U.push(u);else{const old=U[UE].phone;U[UE]=u;if(old&&old!=phone)moveTo(old,phone)}saveU();$("sform").hidden=true;$("serr").hidden=true;draw()};
+let C=[];
+try{const s=JSON.parse(localStorage.getItem("fm-checklist"));if(Array.isArray(s))C=s}catch(e){}
+const saveC=()=>{try{localStorage.setItem("fm-checklist",JSON.stringify(C))}catch(e){}};
+function drawC(){$("crows").innerHTML=C.map((x,i)=>`<tr><td>${esc(x.text)}</td><td>${x.shift=="all"?T[L].c_allsh:T[L][{"صباحي":"sh1","مسائي":"sh2","ليلي":"sh3"}[x.shift]]||esc(x.shift)}</td><td>${x.site=="all"?T[L].s_all:esc(x.site)}</td><td><button class="link" data-cd="${i}">${T[L].del}</button></td></tr>`).join("");
+document.querySelectorAll("[data-cd]").forEach(b=>b.onclick=()=>{if(!sure(b,T[L]))return;C.splice(+b.dataset.cd,1);saveC();drawC()})}
+$("cadd").onclick=()=>{const text=$("ctext").value.trim();if(!text)return;C.push({text,shift:$("cshift").value,site:$("csite").value});saveC();$("ctext").value="";drawC()};
+Object.assign(T.en,{to:"Assigned to",unassigned:"Unassigned",n_chk:"Checklist (one item per line)",n_chkh:"Checklist items",at:"Assigned readings",ad:"Readings each technician has to take.",aadd:"Assign reading",save_a:"Save",aempty:"No assigned readings yet for",aerr:"Enter the point name.",nav_d:"Tasks & daily work",ct:"Shift checklist",cd:"Items technicians see by site and shift.",copen:"Open technician page",c_item:"Item",c_shift:"Shift",c_allsh:"All shifts",sh1:"Morning",sh2:"Evening",sh3:"Night",c_additem:"Add item"});
+Object.assign(T.ar,{to:"مسندة إلى",unassigned:"غير مسندة",n_chk:"التشيك ليست (كل بند في سطر)",n_chkh:"بنود التشيك",at:"القراءات المسندة",ad:"القراءات المطلوبة من كل فني.",aadd:"إسناد قراءة",save_a:"حفظ",aempty:"لا توجد قراءات مسندة بعد في",aerr:"اكتب اسم النقطة.",nav_d:"المهام والأعمال اليومية",ct:"تشيك ليست الشيفت",cd:"البنود اللي هتظهر للفني حسب الموقع والشيفت.",copen:"فتح صفحة الفني",c_item:"البند",c_shift:"الشيفت",c_allsh:"كل الشيفتات",sh1:"صباحي",sh2:"مسائي",sh3:"ليلي",c_additem:"إضافة بند"});
+let AS={CFC3:[],CFC4:[]},AE=null;
+try{const s=JSON.parse(localStorage.getItem("fm-readpts"));if(s&&s.CFC3&&s.CFC4)AS=s}catch(e){}
+const saveA=()=>{try{localStorage.setItem("fm-readpts",JSON.stringify(AS))}catch(e){}};
+const addIds=(o,f)=>{let n=0;[...o.CFC3,...o.CFC4].forEach(x=>{if(!x.id){x.id=uid();n++}});if(n)f()};
+addIds(N,saveN);addIds(D,saveD);
+function moveTo(a,b){[[N,saveN],[D,saveD],[AS,saveA]].forEach(([o,f])=>{[...o.CFC3,...o.CFC4].forEach(x=>{if(x.to==a)x.to=b});f()})}
+function drawA(t){const r=AS[F];
+$("arows").innerHTML=r.length?r.map(x=>`<tr><td><input type="checkbox" class="asel" data-i="${x.id}"></td><td><b>${esc(x.point)}</b></td><td>${esc(x.unit)}</td><td>${fdesc(x,t)}</td><td>${esc(uname(x.to))}</td><td>${x.last||"—"}</td><td><button class="link edit" data-ae="${x.id}">${t.edit}</button><button class="link" data-ad="${x.id}">${t.del}</button></td></tr>`).join(""):`<tr><td colspan="7" class="empty">${t.aempty} ${F}.</td></tr>`;
+document.querySelectorAll("[data-ae]").forEach(b=>b.onclick=()=>{const x=AS[F].find(y=>y.id==b.dataset.ae);AE=x.id;$("asitel").hidden=true;$("apoint").value=x.point;$("aunit").value=x.unit;$("afreq").value=x.freq;dayUI("a",x.days);fillTo("ato",x.to);$("aform").hidden=false;$("apoint").focus()});
+document.querySelectorAll("[data-ad]").forEach(b=>b.onclick=()=>{if(!sure(b,t))return;AS[F]=AS[F].filter(y=>y.id!=b.dataset.ad);saveA();draw()})}
+function closeA(){AE=null;$("asitel").hidden=false;$("asite").value="";["apoint","aunit","ato"].forEach(i=>$(i).value="");$("afreq").value="d1";dayUI("a",[]);$("aerr").hidden=true;$("aform").hidden=true}
+$("aaddb").onclick=()=>{closeA();fillTo("ato","");$("aform").hidden=false;$("apoint").focus()};
+$("acancelb").onclick=closeA;
+$("asaveb").onclick=()=>{const point=$("apoint").value.trim();
+if(!point){$("aerr").textContent=T[L].aerr;$("aerr").hidden=false;return}
+const ad=pickDays("a");if($("afreq").value=="wk"&&!ad.length){$("aerr").textContent=T[L].n_dayserr;$("aerr").hidden=false;return}
+const i=AS[F].findIndex(x=>x.id==AE),item={...(AS[F][i]||{id:uid()}),point,unit:$("aunit").value.trim(),freq:$("afreq").value,days:$("afreq").value=="wk"?ad:undefined,to:$("ato").value};
+if(i<0)sitesOf($("asite").value).forEach(z=>AS[z].push({...item,id:uid(),to:okTo(item.to,z)?item.to:""}));else AS[F][i]=item;saveA();closeA();draw()};
+Object.assign(T.ar,{b_to:"إسناد المحدد إلى",b_sched:"الجدولة",b_keep:"بدون تغيير",b_go:"إسناد المحدد",b_none:"حدد بند واحد على الأقل من الجدول."});
+Object.assign(T.en,{b_to:"Assign selected to",b_sched:"Schedule",b_keep:"No change",b_go:"Assign selected",b_none:"Select at least one row in the table."});
+const sitesOf=v=>v=="both"?["CFC3","CFC4"]:[v||F];
+const okTo=(to,z)=>!to||U.some(u=>u.phone==to&&(u.site=="all"||u.site==z));
+const bulk=(p,obj,K,save)=>{$(p+"all").onchange=e=>document.querySelectorAll("."+p+"sel").forEach(c=>c.checked=e.target.checked);
+$(p+"bfreq").onchange=()=>dayUI(p+"b",[]);
+$(p+"bgo").onclick=()=>{const ids=[...document.querySelectorAll("."+p+"sel:checked")].map(c=>c.dataset.i),er=$(p+"err"),f=$(p+"bfreq").value,dd=pickDays(p+"b");
+if(!ids.length||(f=="wk"&&!dd.length)){er.textContent=T[L][ids.length?"n_dayserr":"b_none"];er.hidden=false;return}
+er.hidden=true;const to=$(p+"bto").value,keys=new Set(obj()[F].filter(x=>ids.includes(x.id)).map(x=>x[K]));let skip=0;
+sitesOf($(p+"bsite").value).forEach(z=>obj()[z].filter(x=>keys.has(x[K])).forEach(x=>{if(okTo(to,z))x.to=to;else skip++;if(f){x.freq=f;x.days=f=="wk"?dd:undefined}}));
+save();$(p+"all").checked=false;draw();if(skip)alert(T[L].b_skip.replace("%n",skip))}};
+bulk("n",()=>N,"asset",saveN);bulk("a",()=>AS,"point",saveA);
+Object.assign(T.ar,{b_site2:"الموقع",b_skip:"%n بند ما اتسندش لأن الفني مش تابع للموقع ده.",b_site:"الاستيراد على موقع",b_cur:"الموقع الحالي",b_both:"الاتنين",b_impn:"استيراد أنواع الصيانة الدورية",b_impa:"استيراد نقاط القراءات",imp_q:"هنضيف %n بند للموقع %s؟ اللي موجود قبل كده مش هيتكرر.",imp_ok:"تمت إضافة %n بند.",imp_no:"كل البنود موجودة قبل كده."});
+Object.assign(T.en,{b_site2:"Site",b_skip:"%n items not assigned: technician is not on that site.",b_site:"Import to site",b_cur:"Current site",b_both:"Both",b_impn:"Import maintenance types",b_impa:"Import reading points",imp_q:"Add %n items to %s? Existing ones are skipped.",imp_ok:"%n items added.",imp_no:"All items already exist."});
+const IMP_PM={"ماتور البوابات": ["التاكيد على سلامة تثبيت الماتور", "التاكيد على التزييت", "التاكيد على النضافة", "التاكيد على سلامة الكابلات", "التاكيد على سلامة لوحة الكهرباء"], "مكن تقطيع الكرتون": ["تشغيل المكنه", "التاكد من سلامه التوصيلا الكهربيه", "التاكد من عمل مفتاح الطوارئ ان وجد", "التاكد من نظافه المكن", "التاكيد علي سلامه التشغيل", "التاكد من التعامل الصحيح من قبل الافراد"], "الهاندات الكهرباء والريتشات": ["التاكد من سلامة الهيكل الخارجى للمعده", "التاكد من نظافة المعده", "التاكد من سلامة الوصلات الكهربائية", "التاكد من سلامة العجل", "التاكد من عمل ميكانزم الرفع والنزول", "التاكد من عمل ميكانزم السايد شيفت ان وجد", "التاكد من عمل ميكانزم ميلان الشوك ان وجد", "التاكد من عمل الشاحن", "التاكد من سلامة البطارايات", "التاكد من عدم وجود اى تسريب زيت (فى حالة وجود خراطيم)", "التاكد من عدم وجود اى تسريب لمية البطارايات", "التاكد من عمل المعده وعدم ظهور اى اعطال", "التاكد من عمل الفنار ان وجد", "التاكد من عمل انذار التنبيه ان وجد", "التاكد من عمل كشافات الاضاءه ان وجدت", "التاكد من عمل الكاميره ان وجدت", "التاكد من سلامة المرايات ان وجدت", "التاكد من سلامة حزام الامان ان وجد", "التاكد من سلامة شبكه الامان ان وجد", "التاكد من وجود طفايه فى حالة احتياجها"], "الدوكات": ["التاكيد على عمل الابواب", "التاكيد على سلامة الابواب", "التاكيد على سلامة الواير", "التاكيد على سلامة البكر الحامل للواير", "التاكيد على سلامة الماتور وعمله", "التاكيد على سلامة عمود الماتور", "التاكيد على سلامة تثبيت الماتور", "التاكيد على سلامة الفرامل وعملها", "التاكيد على سلامة وحدة الكنترول", "التاكيد على سلامة مفتاح الطوارئ وعمله", "التاكيد على سلامة الرامب ان وجد", "التاكيد على عمل الرامب ان وجد", "التاكيد على عمل لسان الرامب ان وجد", "التاكيد على تثبيت وسلامة صدادات الدوكات ان وجدت"], "الاسانسير": ["التاكد من سلامة الابواب الاساسية", "التاكد من سلامة الابواب الاساسية و المفصلات", "التاكد من سلامة اقفال الابواب الاساسية", "التاكد من سلامة الابواب الداخليه والمفصلات ان وجدت", "التاكد من سلامة حساسات الابواب الداخليه ان وجدت", "التاكد من سلامة ازرار الابواب وعملها", "التاكد من سلامة ازرار الطوارئ وعملها", "التاكد من سلامة اللوحه الرئيسية والمفاتيح الخاصه بها"], "التروليات والبنزات": ["التاكيد على سلامة العجل", "التاكيد على سلامة الجسم", "التاكيد على سلامة الشبك ان وجد", "التاكيد على سلامة الدهان"], "المراوح": ["التاكيد على عمل المروحه", "التاكيد على سلامة الماتور", "التاكيد على سلامة الجسم الخارجى", "التاكيد على سلامة الريش", "التاكيد على سلامة التثبيت", "التاكيد على سلامة الوصلات الكهربائية", "التاكيد على نظافة المروحه"], "الكراسي والسلالم": ["التاكد من سلامة الهيكل الخارجى", "التاكد من سلامة اللحامات والتربيطات", "التاكد من سلامة العجل ان وجد", "التاكد من نظافة الكرسى"], "مبردات المياه": ["التاكيد على عمل المبرد", "التاكيد على نظافة المبرد", "التاكيد على سلامة جسم المبرد", "التاكيد على عدم وجود تسريب", "التاكيد على سلامة الوصلات الكهربائية"], "الاستيشنات": ["التاكيد على سلامة الهيكل الخارجى", "التاكيد على سلامة اللحامات", "التاكيد على سلامة حامل الكاميرا ان وجد", "التاكيد على سلامة حامل الاستريتش ان وجد", "التاكيد على سلامة حامل الشاشه ان وجد", "التاكيد علي سلامه الفنار ان وجد"], "الترابيزات الحديد": ["التاكيد علي نظافه الترابيزه", "التاكيد علي سلامه سطح الترابيزه", "التاكيد علي سلامه ارجل الترابيزه"], "الهندات": ["التاكيد على سلامة العجل", "التاكيد على عمل ميكانزم التنزيل", "التاكيد على عمل ميكانزم الرفع", "التاكيد على سلامة الهاند"], "مبردات الهواء": ["التاكيد على عمل المبرد", "التاكيد على سلامة الهيكل الخارجى", "التاكيد على عدم وجود تسريب مياه", "التاكيد على سلامة الوصلات الكهربائية", "التاكيد على نظافة الفلاتر و الجهاز"], "لوح الكهرباء": ["التاكيد على سلامة الجسم الخارجى", "التاكيد على سلامة القفل", "التاكيد على سلامة مفاتيح الكهرباء والوصلات الكهربائية", "التاكيد على نظافة اللوحه"], "اللوكرات": ["التاكيد على سلامة الهيكل الخارجى", "التاكيد على سلامة الرزه", "التاكيد على سلامة المفصلات", "التاكيد على سلامة الابواب"], "التاورات": ["التاكيد على حالة الكشافات و تثبيتها", "التاكيد على حالة الارفف و تثبيتها", "التاكيد على حالة الارضيات", "التاكيد على حالة مواسير الحريق و تثبيتها", "التاكيد على حالة حساسات الحريق و تثبيتها", "التاكيد على حالة كواسر الحريق و تثبيتها", "التاكيد على حالة سراين الحريق و تثبيتها", "التاكيد على حالة لوحة الحريق وعدم وجود اعطال", "التاكيد على حالة الرشاشات مع تاكيد تركيب واقى الرشاش", "التاكيد على حالة الكاميرات وسلامه البوكسات وطريقة التثبيت", "التاكيد على حالة الاكسس بوبينت ومواسير النتورك مع سلامة التثبيت"], "الحمامات": ["التاكد من سلامة الاناره", "التاكد من سلامة القواعد", "التاكيد علي سلامه الاحواض", "التاكد من سلامة بلاعات الصرف", "التاكد من سلامة ابواب الحمامات", "التاكد من سلامة الصبانات ان وجد", "التاكد من سلامة حوامل المناديل ان وجد", "التاكد من سلامة المباول"], "الحوائط": ["التاكيد على حالة الارفف", "التاكيد علي تثبيت الارفف جيد", "التكيد علي تثبيت الشبك جيدا"], "الغرف": ["التاكيد على حالة الابواب", "التاكيد على حالة الاناره وعملها", "التاكيد على سلامة الارضيات", "التاكيد على سلامة الحوائط", "التاكيد على سلامة السقف", "التاكيد على سلامة الدولايب ان وجدت", "التاكيد على سلامة مبرد المياه ان وجد", "التاكيد على سلامة التكييف ان وجد", "التاكيد على سلامة الكراسى ان وجدت", "التاكيد على سلامة المكاتب ان وجدت", "التاكيد على نظافة الغرفه"]};
+const IMP_RD=[["المرافق", "عداد الكهرباء", "kWh"], ["المرافق", "عداد المياه", "م³"], ["المولد", "سولار المولد", "لتر"], ["الطلمبات", "طلمبة الوكى", "بار"], ["الطلمبات", "طلمبة الكهرباء", "بار"], ["الطلمبات", "طلمبة الديزيل", "بار"], ["لوحات الفاير", "اللوحة الرئيسية", "عدد الإنذارات"], ["لوحات الفاير", "لوحة البرج القديم", "عدد الإنذارات"], ["لوحات الفاير", "لوحة البرج الجديد", "عدد الإنذارات"], ["زونات الحريق (1 إلى 8)", "زون 1", "بار"], ["زونات الحريق (1 إلى 8)", "زون 2", "بار"], ["زونات الحريق (1 إلى 8)", "زون 3", "بار"], ["زونات الحريق (1 إلى 8)", "البرج القديم زون 1", "بار"], ["زونات الحريق (1 إلى 8)", "البرج القديم زون 2", "بار"], ["زونات الحريق (1 إلى 8)", "البرج القديم زون 3", "بار"], ["زونات الحريق (1 إلى 8)", "زون 4", "بار"], ["زونات الحريق (1 إلى 8)", "زون 5", "بار"], ["زونات الحريق (1 إلى 8)", "البرج الجديد زون 1", "بار"], ["زونات الحريق (1 إلى 8)", "البرج الجديد زون 2", "بار"], ["زونات الحريق (1 إلى 8)", "البرج الجديد زون 3", "بار"], ["زونات الحريق (1 إلى 8)", "زون 6", "بار"], ["زونات الحريق (1 إلى 8)", "زون 7", "بار"], ["زونات الحريق (1 إلى 8)", "زون 8", "بار"], ["زونات الحريق (من 9)", "البرج الجديد زون 4", "بار"], ["زونات الحريق (من 9)", "البرج الجديد زون 5", "بار"], ["زونات الحريق (من 9)", "البرج الجديد زون 6", "بار"], ["زونات الحريق (من 9)", "زون 9", "بار"], ["زونات الحريق (من 9)", "زون 10", "بار"], ["زونات الحريق (من 9)", "زون 11", "بار"], ["الريتش ترك", "ريتش نون (Yale)", "عدد الساعات"], ["الريتش ترك", "ريتش ايجار (Finet)", "عدد الساعات"]];
+const doImport=(obj,mk,key,save,sel)=>{const v=$(sel).value,sites=v=="both"?["CFC3","CFC4"]:[v||F],m=T[L];
+const plan=sites.map(x=>{const have=new Set(obj()[x].map(y=>y[key]));return[x,mk().filter(y=>!have.has(y[key]))]}),n=plan.reduce((c,[x,l])=>c+l.length,0);
+if(!n)return alert(m.imp_no);if(!confirm(m.imp_q.replace("%n",n).replace("%s",sites.join(" + "))))return;
+plan.forEach(([x,l])=>obj()[x].push(...l));save();draw();alert(m.imp_ok.replace("%n",n))};
+$("nimp").onclick=()=>doImport(()=>N,()=>Object.entries(IMP_PM).map(([k,q])=>({id:uid(),task:"صيانة دورية",asset:k,freq:"m1",last:nowL().slice(0,10),to:"",checklist:q})),"asset",saveN,"nisite");
+$("aimp").onclick=()=>doImport(()=>AS,()=>IMP_RD.map(([g,n,u])=>({id:uid(),point:n,unit:u,freq:"d1",to:""})),"point",saveA,"aisite");
+Object.assign(T.ar,{nav_at:"الحضور",atd:"حضور وانصراف الفنيين في هذا الموقع.",crumbAt:"الفريق ‹ الحضور",at_in:"حضور",at_out:"انصراف",at_here:"موجود",at_left:"انصرف",at_no:"لم يسجل",at_sum:"الحاضرين",nav_tm:"بيانات التيم",tmd:"بيانات الفريق. إضافة وحذف الأفراد من الإعدادات.",crumbTm:"الفريق ‹ بيانات التيم",tm_job:"المسمى الوظيفي",tm_code:"الرقم الوظيفي",tm_hire:"تاريخ التعيين"});
+Object.assign(T.en,{nav_at:"Attendance",atd:"Technician check-in and check-out for this facility.",crumbAt:"Team › Attendance",at_in:"Check in",at_out:"Check out",at_here:"Present",at_left:"Left",at_no:"Not recorded",at_sum:"Attended",nav_tm:"Team data",tmd:"Team details. Add or remove people from Settings.",crumbTm:"Team › Team data",tm_job:"Job title",tm_code:"Employee ID",tm_hire:"Hire date"});
+let AT=[],TM=null;
+const getAT=()=>{try{const s=JSON.parse(localStorage.getItem("fm-attend"));if(Array.isArray(s))AT=s}catch(e){}};
+const hm=()=>new Date().toTimeString().slice(0,5);
+const team=()=>U.filter(u=>u.role!="mgr"&&(u.site=="all"||u.site==F));
+function drawAt(t){getAT();const day=$("atdate").value||($("atdate").value=nowL().slice(0,10)),list=team();let n=0;
+$("atrows").innerHTML=list.map(u=>{const r=AT.find(x=>x.phone==u.phone&&x.date==day&&x.site==F);if(r)n++;
+const k=!r?"in":!r.out?"out":"";return `<tr><td><b>${esc(u.name)}</b></td><td dir="ltr">${r?esc(r.in):"—"}</td><td dir="ltr">${r&&r.out?esc(r.out):"—"}</td><td>${!r?t.at_no:r.out?t.at_left:t.at_here}</td><td>${k&&day==nowL().slice(0,10)?`<button class="link edit" data-at="${esc(u.phone)}">${t["at_"+k]}</button>`:""}</td></tr>`}).join("")||`<tr><td colspan="5" class="empty">${t.sempty}</td></tr>`;
+$("atsum").textContent=`${t.at_sum}: ${n} / ${list.length}`;
+document.querySelectorAll("[data-at]").forEach(b=>b.onclick=()=>{getAT();const p=b.dataset.at,r=AT.find(x=>x.phone==p&&x.date==day&&x.site==F);if(r)r.out=hm();else AT.push({phone:p,date:day,site:F,in:hm(),out:""});try{localStorage.setItem("fm-attend",JSON.stringify(AT))}catch(e){}draw()})}
+$("atdate").onchange=()=>draw();
+function drawTm(t){const sh={"صباحي":t.sh1,"مسائي":t.sh2,"ليلي":t.sh3};
+$("tmrows").innerHTML=U.map((u,i)=>u.site=="all"||u.site==F?`<tr><td><b>${esc(u.name)}</b></td><td dir="ltr">${esc(u.phone||"—")}</td><td>${esc(u.job||"—")}</td><td>${esc(u.code||"—")}</td><td>${sh[u.shift]||"—"}</td><td>${esc(u.hire||"—")}</td><td>${u.site=="all"?t.s_all:esc(u.site)}</td><td><button class="link edit" data-tm="${i}">${t.edit}</button></td></tr>`:"").join("")||`<tr><td colspan="8" class="empty">${t.sempty}</td></tr>`;
+document.querySelectorAll("[data-tm]").forEach(b=>b.onclick=()=>{TM=U[+b.dataset.tm];$("tmname").textContent=TM.name;["job","code","shift","hire"].forEach(k=>$("tm"+k).value=TM[k]||"");$("tmform").hidden=false})}
+$("tmcancel").onclick=()=>$("tmform").hidden=true;
+$("tmsave").onclick=()=>{["job","code","shift","hire"].forEach(k=>TM[k]=$("tm"+k).value.trim());saveU();$("tmform").hidden=true;draw()};
+Object.assign(T.ar,{nav_as:"الأصول",asd:"سجل أصول ومعدات هذا الموقع.",asnew:"إضافة أصل",crumbAs:"الصيانة ‹ الأصول",as_code:"كود الأصل",as_name:"اسم الأصل",as_cat:"التصنيف",as_loc:"المكان",as_sn:"السيريال",as_date:"تاريخ التركيب",as_ok:"شغال",as_fix:"تحت الصيانة",as_off:"خارج الخدمة"});
+Object.assign(T.en,{nav_as:"Assets",asd:"Asset and equipment register for this facility.",asnew:"Add asset",crumbAs:"Maintenance › Assets",as_code:"Asset code",as_name:"Asset name",as_cat:"Category",as_loc:"Location",as_sn:"Serial",as_date:"Install date",as_ok:"Working",as_fix:"Under maintenance",as_off:"Out of service"});
+let AST={CFC3:[],CFC4:[]},ASE=null;
+try{const s=JSON.parse(localStorage.getItem("fm-assets"));if(s&&s.CFC3&&s.CFC4)AST=s}catch(e){}
+const saveAs=()=>{try{localStorage.setItem("fm-assets",JSON.stringify(AST))}catch(e){}};
+const ASK=["code","name","cat","loc","sn","date","st"];
+function openAs(x){ASE=x?x.id:null;ASK.forEach(k=>$("as_"+k).value=x?x[k]:k=="st"?"ok":"");$("asform").hidden=false}
+function drawAs(t){$("asrows").innerHTML=assetView().map(x=>`<tr>${ASK.slice(0,4).map(k=>`<td>${esc(k=="name"?nm(x):(x[k]||"—"))}</td>`).join("")}<td>${t["as_"+x.st]}</td><td><button class="link edit" data-at="${x.id}">${L=="ar"?"مهمة":"Task"}</button><button class="link edit" data-ae="${x.id}">${t.edit}</button><button class="link" data-ad="${x.id}">${t.del}</button></td></tr>`).join("")||`<tr><td colspan="8" class="empty">—</td></tr>`;
+document.querySelectorAll("[data-ae]").forEach(b=>b.onclick=()=>openAs(AST[F].find(x=>x.id==b.dataset.ae)));
+document.querySelectorAll("[data-ad]").forEach(b=>b.onclick=()=>{if(!sure(b,t))return;AST[F]=AST[F].filter(x=>x.id!=b.dataset.ad);saveAs();draw()})}
+$("asadd").onclick=()=>openAs();
+$("ascancel").onclick=()=>$("asform").hidden=true;
+$("assave").onclick=()=>{const x={id:ASE||uid()};ASK.forEach(k=>x[k]=$("as_"+k).value.trim());if(!x.name)return $("as_name").focus();const i=AST[F].findIndex(y=>y.id==x.id);if(i<0)AST[F].push(x);else AST[F][i]=x;saveAs();$("asform").hidden=true;draw()};
+Object.assign(T.en,{nav_h:"Home",crumbH:"Overview",g1:"TODAY",g2:"MAINTENANCE",g3:"STOCK & VISITS",g4:"TEAM"});
+Object.assign(T.ar,{nav_h:"الرئيسية",crumbH:"نظرة عامة",g1:"اليوم",g2:"الصيانة",g3:"المخزون والزيارات",g4:"الفريق"});
+let L="ar",A=0;
+function render(){const t=T[L],d=document.documentElement;d.lang=L;d.dir=L=="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+document.querySelectorAll("[data-p]").forEach(e=>e.placeholder=t[e.dataset.p]);
+document.getElementById("lang").textContent=t.lang;
+draw();
+}
+document.getElementById("lang").onclick=()=>{L=L=="en"?"ar":"en";try{localStorage.setItem("fm-lang",L)}catch(e){}render()};
+try{const s=localStorage.getItem("fm-lang");if(s)L=s}catch(e){}
+render();
+window.addEventListener("storage",e=>{let v;try{v=JSON.parse(e.newValue)}catch(x){return}if(!v)return;
+if(e.key=="fm-assets")AST=v;else if(e.key=="fm-attend")AT=v;else if(e.key=="fm-materials")M=v;else if(e.key=="fm-readings")R=v;else if(e.key=="fm-ppm")N=v;else if(e.key=="fm-daily")D=v;else if(e.key=="fm-visits")V=v;else if(e.key=="fm-fire")Q=v;else if(e.key=="fm-ratings")K=v;else if(e.key=="fm-users")U=v;else if(e.key=="fm-checklist")C=v;else if(e.key=="fm-readpts")AS=v;else return;draw()});
+
+var SQ="",AL=50,ASC="";
+function nm(x){const n=String(x.name||""),t=String(x.code||"").split("-").pop();return t&&new RegExp("\\s*-\\s*"+t+"$").test(n)?n.replace(new RegExp("\\s*-\\s*"+t+"$"),""):n}
+function assetView(){const all=AST[F],cats=[...new Set(all.map(x=>x.cat).filter(Boolean))].sort(),sel=$("ascat");
+if(sel&&sel.dataset.n!=F+cats.length+L){sel.dataset.n=F+cats.length+L;sel.innerHTML=`<option value="">${L=="ar"?"كل الأنواع":"All types"}</option>`+cats.map(c=>`<option>${esc(c)}</option>`).join("");sel.value=ASC}
+const q=SQ,r=all.filter(x=>(!ASC||x.cat==ASC)&&(!q||[x.code,x.name,x.cat,x.loc,x.sn].join(" ").toLowerCase().includes(q)));
+const out=r.slice(0,AL);$("ascount").textContent=(L=="ar"?"عرض ":"Showing ")+out.length+(L=="ar"?" من ":" of ")+r.length;
+const mb=$("asmore");mb.hidden=r.length<=AL;mb.textContent=L=="ar"?"عرض 50 كمان":"Show 50 more";return out}
+$("ascat").onchange=e=>{ASC=e.target.value;AL=50;draw()};$("asmore").onclick=()=>{AL+=50;draw()};
+document.querySelector('input[data-p="search"]').oninput=e=>{SQ=e.target.value.trim().toLowerCase();AL=50;draw()};
+function applySearch(){if(P=="ast"||P=="home")return;document.querySelectorAll("#content .card:not([hidden]) tbody tr").forEach(r=>{r.style.display=!SQ||r.textContent.toLowerCase().includes(SQ)?"":"none"})}
+function homeData(){const today=nowL().slice(0,10),ar=L=="ar",o={bad:[],late:[],low:[],tl:0};
+["CFC3","CFC4"].forEach(f=>{AST[f].filter(x=>x.st&&x.st!="ok").forEach(x=>o.bad.push(f+" · "+nm(x)+" ("+x.code+")"));
+N[f].forEach(x=>{const d=nextDue(x.last,x.freq,x.days);if(d<=today)o.late.push(f+" · "+x.task+" — "+x.asset+(d<today?"":ar?" (النهارده)":" (today)"))});
+M[f].forEach(x=>{if(x.min>0&&x.qty<=x.min)o.low.push(f+" · "+x.name+": "+x.qty+"/"+x.min)})});
+const techs=U.filter(u=>u.role!="mgr");o.techs=techs.length;o.here=new Set(AT.filter(a=>a.date==today&&a.in&&!a.out).map(a=>a.phone)).size;o.today=today;
+o.vis=[...V.CFC3.map(x=>({...x,f:"CFC3"})),...V.CFC4.map(x=>({...x,f:"CFC4"})),...Q.CFC3.map(x=>({...x,f:"CFC3 🔥"})),...Q.CFC4.map(x=>({...x,f:"CFC4 🔥"}))].sort((a,b)=>String(b.time).localeCompare(String(a.time))).slice(0,5);
+o.assets=AST.CFC3.length+AST.CFC4.length;return o}
+function drawHome(){const h=$("pgHome");if(P!="home")return;const ar=L=="ar",o=homeData();
+const li=a=>a.length?"<ul>"+a.slice(0,6).map(x=>`<li>${esc(x)}</li>`).join("")+(a.length>6?`<li class="none">+${a.length-6}</li>`:"")+"</ul>":`<div class="none">${ar?"مفيش 👌":"None 👌"}</div>`;
+const c=(go,n,l,k)=>`<button class="hc ${k}" data-go="${go}"><b>${n}</b><span>${l}</span></button>`;
+h.innerHTML=`<div class="hbar"><h2>${ar?"النهارده":"Today"} · ${o.today}</h2><button class="btn" id="rep">${ar?"📋 نسخ تقرير اليوم":"📋 Copy daily report"}</button></div>
+<div class="home">${c("ppm",o.late.length,ar?"صيانات متأخرة / النهارده":"PM late / due today",o.late.length?"bad":"ok")}${c("ast",o.bad.length,ar?"أصول عطلانة":"Assets down",o.bad.length?"bad":"ok")}${c("mat",o.low.length,ar?"مواد وصلت الحد الأدنى":"Low stock",o.low.length?"bad":"ok")}${c("att",o.here+"/"+o.techs,ar?"حاضرين دلوقتي":"On site now","")}${c("ast",o.assets,ar?"إجمالي الأصول":"Total assets","")}</div>
+<div class="hl"><div class="card"><h3>${ar?"صيانات محتاجة تتعمل":"Maintenance to do"}</h3>${li(o.late)}</div><div class="card"><h3>${ar?"أصول عطلانة":"Assets down"}</h3>${li(o.bad)}</div><div class="card"><h3>${ar?"مواد ناقصة":"Low stock"}</h3>${li(o.low)}</div><div class="card"><h3>${ar?"آخر الزيارات":"Latest visits"}</h3>${o.vis.length?"<ul>"+o.vis.map(x=>`<li>${esc(String(x.time).slice(0,10))} · ${esc(x.vendor)} <small>${esc(x.f)}</small></li>`).join("")+"</ul>":`<div class="none">—</div>`}</div></div>`;
+h.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{P=b.dataset.go;draw()});
+$("rep").onclick=async()=>{const L2=a=>a.length?a.map(x=>"• "+x).join("\n"):(ar?"مفيش":"None"),t=(ar?"تقرير FM noon — ":"FM noon report — ")+o.today+"\n\n"+(ar?"حاضرين: ":"On site: ")+o.here+"/"+o.techs+"\n\n"+(ar?"صيانات متأخرة:\n":"Late PM:\n")+L2(o.late)+"\n\n"+(ar?"أصول عطلانة:\n":"Assets down:\n")+L2(o.bad)+"\n\n"+(ar?"مواد ناقصة:\n":"Low stock:\n")+L2(o.low);
+try{await navigator.clipboard.writeText(t);$("rep").textContent=ar?"✓ اتنسخ":"✓ Copied"}catch(e){prompt("",t)}}}
+const _draw=draw;draw=function(){_draw();drawHome();applySearch();document.body.classList.remove("open")};
+$("menu").onclick=()=>document.body.classList.toggle("open");$("ov").onclick=()=>document.body.classList.remove("open");
+window.addEventListener("DOMContentLoaded",()=>{const l=document.getElementById("imp");if(!l)return;const lab=l.parentElement;lab.removeAttribute("style");lab.className="btn ghost";lab.style.cssText="cursor:pointer;display:inline-block;margin:12px";const set=$("pgSet");set.insertBefore(lab,set.children[1])});
+render();
+
+const csv=(rows,cols)=>"\ufeff"+[cols.map(c=>c[0]),...rows.map(r=>cols.map(c=>r[c[1]]))].map(a=>a.map(v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"').join(",")).join("\n");
+function dl(n,t,ty){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:ty||"text/csv;charset=utf-8"}));a.download=n;a.click()}
+const both=(O,f)=>["CFC3","CFC4"].flatMap(s=>O[s].map(x=>({...x,site:s,...(f?f(x):{})})));
+function exportBtns(){const ar=L=="ar",w=document.createElement("div");w.style.cssText="padding:0 12px 12px;display:flex;gap:8px;flex-wrap:wrap";
+const b=(t,f)=>{const e=document.createElement("button");e.className="btn ghost";e.textContent=t;e.onclick=f;w.appendChild(e)};
+b("💾 نسخة احتياطية (JSON)",()=>{const o={};Object.keys(localStorage).filter(k=>/^fm-/.test(k)&&!/sync|session|shadow|lang/.test(k)).forEach(k=>o[k]=JSON.parse(localStorage.getItem(k)));dl("fm-backup-"+nowL().slice(0,10)+".json",JSON.stringify(o),"application/json")});
+b("⬇ الأصول (Excel)",()=>dl("assets.csv",csv(both(AST),[["الموقع","site"],["الكود","code"],["الاسم","name"],["النوع","cat"],["المكان","loc"],["الحالة","st"]])));
+b("⬇ المواد (Excel)",()=>dl("materials.csv",csv(both(M),[["الموقع","site"],["الكود","code"],["الاسم","name"],["الوحدة","unit"],["الرصيد","qty"],["الحد الأدنى","min"]])));
+b("⬇ القراءات (Excel)",()=>dl("readings.csv",csv(both(R),[["الموقع","site"],["الوقت","time"],["النقطة","point"],["القيمة","val"],["الوحدة","unit"],["ملاحظات","note"]])));
+b("⬇ الزيارات (Excel)",()=>dl("visits.csv",csv([...both(V,x=>({k:"فيندور"})),...both(Q,x=>({k:"فاير"}))],[["النوع","k"],["الموقع","site"],["الوقت","time"],["الشركة","vendor"],["المندوب","tech"],["العمل","work"],["ملاحظات","note"]])));
+const set=$("pgSet");set.insertBefore(w,set.children[2])}
+function weekText(){const c=new Date(Date.now()-7*864e5).toISOString().slice(0,10),ar=L=="ar",n=(O,k)=>both(O).filter(x=>String(x[k]||"").slice(0,10)>=c).length;
+const logs=both(D).filter(x=>x.log&&String(x.date)>=c).length,done=both(D).filter(x=>x.done&&!x.log&&String(x.doneOn||x.date)>=c).length,o=homeData();
+return (ar?"تقرير أسبوعي FM noon — من ":"Weekly FM noon — from ")+c+"\n\n"+(ar?"أعمال اتسجلت: ":"Logged work: ")+logs+"\n"+(ar?"مهام اتنفذت: ":"Tasks done: ")+done+"\n"+(ar?"قراءات: ":"Readings: ")+n(R,"time")+"\n"+(ar?"زيارات فيندور: ":"Vendor visits: ")+n(V,"time")+"\n"+(ar?"زيارات فاير: ":"Fire visits: ")+n(Q,"time")+"\n\n"+(ar?"صيانات متأخرة: ":"Late PM: ")+o.late.length+"\n"+(ar?"أصول عطلانة: ":"Assets down: ")+o.bad.length+"\n"+(ar?"مواد ناقصة: ":"Low stock: ")+o.low.length}
+function taskDlg(x){const ar=L=="ar",ts=U.filter(u=>u.role!="mgr"&&u.phone&&(u.site=="all"||u.site==F)),d=document.createElement("dialog");d.style.cssText="border:1px solid var(--line);border-radius:16px;padding:20px;max-width:92vw;width:380px;background:var(--bg);color:var(--ink)";
+d.innerHTML=`<h3 style="margin:0 0 10px">${ar?"مهمة صيانة":"Maintenance task"}</h3><p style="margin:0 0 10px;color:var(--mut);font-size:13px">${esc(nm(x))} · ${esc(x.code)}</p><label style="display:block;margin-bottom:8px">${ar?"الفني":"Technician"}<select id="tkt" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:10px;font:inherit"><option value="">${ar?"بدون تحديد":"Unassigned"}</option>${ts.map(u=>`<option value="${esc(u.phone)}">${esc(u.name)}</option>`).join("")}</select></label><label style="display:block;margin-bottom:8px">${ar?"المطلوب":"Details"}<input id="tkn" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:10px;font:inherit"></label><label style="display:block;margin-bottom:14px"><input type="checkbox" id="tkf" checked> ${ar?"غيّر حالة الأصل لتحت الصيانة":"Mark asset under maintenance"}</label><div style="display:flex;gap:8px"><button class="btn" id="tkok">${ar?"إنشاء":"Create"}</button><button class="btn ghost" id="tkx">${ar?"إلغاء":"Cancel"}</button></div>`;
+document.body.appendChild(d);d.showModal();$("tkx").onclick=()=>{d.close();d.remove()};
+$("tkok").onclick=()=>{const ph=$("tkt").value;D[F].unshift({id:uid(),date:nowL().slice(0,10),task:(ar?"صيانة: ":"Fix: ")+nm(x)+" ("+x.code+")",to:ph,who:ph?uname(ph):"",note:$("tkn").value.trim(),done:false});localStorage.setItem("fm-daily",JSON.stringify(D));
+if($("tkf").checked){const a=AST[F].find(y=>y.id==x.id);if(a){a.st="fix";saveAs()}}d.close();d.remove();draw()}}
+$("asrows").addEventListener("click",e=>{const b=e.target.closest("[data-at]");if(!b)return;const x=AST[F].find(y=>y.id==b.dataset.at);if(x)taskDlg(x)});
+document.querySelector(".bell").style.cssText+=";cursor:pointer;position:relative";document.querySelector(".bell").onclick=()=>{P="home";draw()};
+const _d2=draw;draw=function(){_d2();const o=homeData(),n=o.late.length+o.bad.length+o.low.length,b=document.querySelector(".bell");b.innerHTML="🔔"+(n?`<span style="position:absolute;top:-6px;inset-inline-end:-6px;background:var(--red);color:#fff;border-radius:10px;font-size:11px;padding:1px 6px">${n>99?"99+":n}</span>`:"");
+const r=$("rep");if(r&&!$("wrep")){const w=document.createElement("button");w.className="btn ghost";w.id="wrep";w.style.marginInlineStart="8px";w.textContent=L=="ar"?"📋 تقرير الأسبوع":"📋 Weekly report";w.onclick=async()=>{const t=weekText();try{await navigator.clipboard.writeText(t);w.textContent="✓"}catch(e){prompt("",t)}};r.after(w)}};
+window.addEventListener("DOMContentLoaded",()=>exportBtns());
+draw();
+</script>
+<script src="fm-sync.js"></script>
+<label style="position:fixed;bottom:8px;right:8px;z-index:99;font-size:12px;padding:6px 10px;border-radius:20px;background:#ffe600;color:#111;cursor:pointer">📥 استيراد بيانات<input type="file" accept=".json" id="imp" hidden></label>
+<script>
+document.getElementById("imp").onchange=async e=>{try{const D=JSON.parse(await e.target.files[0].text());
+for(const k in D){const cur=JSON.parse(localStorage.getItem(k)||"null")||{CFC3:[],CFC4:[]};
+for(const s in D[k]){const id=x=>x.code||JSON.stringify(x),have=new Set((cur[s]||[]).map(id));cur[s]=(cur[s]||[]).concat(D[k][s].filter(x=>!have.has(id(x))))}
+localStorage.setItem(k,JSON.stringify(cur))}
+alert("تم الاستيراد");location.reload()}catch(x){alert("الملف مش مظبوط أو المساحة مش كافية")}};
+</script>
+</body>
+</html>
