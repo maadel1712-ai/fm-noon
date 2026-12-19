@@ -1,0 +1,96 @@
+// ===== بيانات مشروع Firebase (املاها) =====
+const FB={apiKey:"AIzaSyBrFMACHvXdNYS61cgjkxiA3EAmKsdUEEE",db:"https://fm-noon-2ad17-default-rtdb.europe-west1.firebasedatabase.app/"};
+(()=>{
+const KEYS="assets attend checklist checklog daily fire materials pmlog ppm ratings readings readpts rounds users visits".split(" ").map(k=>"fm-"+k);
+const TECH=/technician/i.test(location.pathname);
+const e164=p=>{p=String(p||"").replace(/\D/g,"");return p[0]=="0"&&p.length==11?"+20"+p.slice(1):p.length>=10?"+"+p:""};
+const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const rid=x=>x.id||(x.in!==undefined?[x.phone,x.date,x.site].join("|"):x.phone||JSON.stringify(x));
+const flat=()=>{const m={};KEYS.forEach(k=>{const v=J(k,null);if(!v)return;
+const add=(p,id,x)=>m[JSON.stringify([k,p,id])]=JSON.stringify(x);
+if(Array.isArray(v))v.forEach(x=>add("",rid(x),x));
+else Object.entries(v).forEach(([p,a])=>Array.isArray(a)?a.forEach(x=>add(p,rid(x),x)):add("*",p,a))});return m};
+const bar=document.createElement("button");
+bar.style.cssText="position:fixed;bottom:8px;left:8px;z-index:99;font-size:12px;padding:6px 10px;border-radius:20px";
+document.body.appendChild(bar);
+let busy=false;
+let token="",exp=0;
+const post=async(u,b)=>{const r=await fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}),j=await r.json();if(j.error)throw"E:"+(j.error.message||"error");return j};
+const hash=s=>{let a=2166136261,b=5381;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b,33)^c}return(a>>>0).toString(36)+"_"+(b>>>0).toString(36)};
+async function call(ops,old){
+if(Date.now()>exp){const j=await post("https://securetoken.googleapis.com/v1/token?key="+FB.apiKey,{grant_type:"refresh_token",refresh_token:J("fm-sync").rt});token=j.id_token;exp=Date.now()+3e6}
+const url=FB.db.replace(/\/$/,"")+"/fm.json?auth="+token,body={},now=Date.now();
+ops.forEach((o,i)=>{const s=JSON.stringify([o.k,o.p,o.id]),h=hash(s);body[h+"/k"]=o.k;body[h+"/p"]=o.p;body[h+"/id"]=o.id;body[h+"/v"]=o.v??"";if(!(s in old))body[h+"/n"]=now*1000+i});
+const ok=async r=>{if(!r.ok)throw r.status==401?"key":"net";return r.json()};
+if(ops.length)await ok(await fetch(url,{method:"PATCH",body:JSON.stringify(body)}));
+const all=await ok(await fetch(url))||{};
+return{rows:Object.values(all).sort((a,b)=>(a.n||0)-(b.n||0)).map(x=>[x.k,x.p||"",x.id,x.v||""])}}
+async function pushAllowed(){
+try{const users=J("fm-users",[]);if(!Array.isArray(users)||!users.length)return;
+const want=new Set(users.map(u=>e164(u.phone)).filter(Boolean));
+const url=FB.db.replace(/\/$/,"")+"/allowed.json?auth="+token;
+const r=await fetch(url);if(!r.ok)return;
+const have=(await r.json())||{},body={};let n=0;
+want.forEach(k=>{if(!have[k]){body[k]=true;n++}});
+Object.keys(have).forEach(k=>{if(!want.has(k)){body[k]=null;n++}});
+if(n)await fetch(url,{method:"PATCH",body:JSON.stringify(body)})}catch(e){}}
+async function sync(){
+const cfg=J("fm-sync",null);if(!cfg){bar.textContent="⚙ دخول المزامنة";if(TECH)bar.style.display="none";return}
+if(busy)return;busy=true;
+try{
+const cur=flat(),old=J("fm-shadow",{}),ops=[];
+const op=(s,v)=>{const [k,p,id]=JSON.parse(s);ops.push({k,p,id,v})};
+for(const s in cur)if(cur[s]!==old[s])op(s,cur[s]);
+for(const s in old)if(!(s in cur)&&localStorage.getItem(JSON.parse(s)[0])!==null)op(s,null);
+const r=await call(ops,old);
+const idle=!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!document.querySelector("details[open]");
+if(idle&&JSON.stringify(flat())===JSON.stringify(cur)){
+const data={},shadow={};
+r.rows.forEach(([k,p,id,v])=>{const d=data[k]||(data[k]={a:[],o:{CFC3:[],CFC4:[]},flat:true});
+if(p)d.flat=false;if(v==="")return;shadow[JSON.stringify([k,p,id])]=v;const x=JSON.parse(v);
+if(!p)d.a.push(x);else if(p=="*")d.o[id]=x;else(d.o[p]||(d.o[p]=[])).push(x)});
+for(const k in data){const d=data[k];
+if(k=="fm-checklog"){delete d.o.CFC3;delete d.o.CFC4}
+[d.a,...Object.values(d.o)].forEach(a=>Array.isArray(a)&&a[0]?.time&&a.sort((x,y)=>String(y.time).localeCompare(String(x.time))));
+const next=JSON.stringify(d.flat?d.a:d.o);
+if(next!==localStorage.getItem(k)){localStorage.setItem(k,next);
+dispatchEvent(new StorageEvent("storage",{key:k,newValue:next}))}}
+localStorage.setItem("fm-shadow",JSON.stringify(shadow))}
+else{ops.forEach(o=>{const s=JSON.stringify([o.k,o.p,o.id]);if(o.v===null)delete old[s];else old[s]=o.v});localStorage.setItem("fm-shadow",JSON.stringify(old))}
+bar.style.display="";bar.textContent="✓ متزامن · خروج";
+if(!TECH)await pushAllowed();
+}catch(e){bar.textContent=(e==="key"||String(e).startsWith("E:"))?"✗ راجع الدخول أو الصلاحيات":"⚠ مفيش اتصال"}
+busy=false}
+const LOGO='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="64" height="64"><rect width="40" height="40" rx="10" fill="#ffe600"/><path d="M5 17 20 5l15 12" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="20" y="33" font-family="Arial,sans-serif" font-size="13" font-weight="900" text-anchor="middle" fill="#111">FM</text></svg>';
+const msgOf=e=>{const m=String(e).replace(/^E:/,"");
+if(/INVALID_LOGIN|EMAIL_NOT_FOUND|INVALID_PASSWORD|INVALID_EMAIL/.test(m))return"الإيميل أو الباسورد غلط";
+if(/TOO_MANY/.test(m))return"محاولات كتير. استنى شوية وجرب تاني";
+if(/USER_DISABLED/.test(m))return"الحساب ده موقوف من Firebase";
+if(/API key|API_KEY|referer/i.test(m))return"مفتاح apiKey غلط أو ممنوع من الدومين ده. راجعه في fm-sync.js ("+m+")";
+if(/OPERATION_NOT_ALLOWED/.test(m))return"تسجيل الدخول بالإيميل مش مفعّل في Firebase";
+return/Failed to fetch|NetworkError/.test(m)?"مفيش اتصال بالإنترنت":m};
+function gate(force){
+if(document.getElementById("fm-gate"))return;
+const st=document.createElement("style");
+st.textContent="#fm-gate{position:fixed;inset:0;z-index:1000;background:var(--bg2,#f8f9fb);color:var(--ink,#0f1a2e);display:grid;place-items:center;padding:20px;font-family:inherit}#fm-gate form{width:100%;max-width:360px;background:var(--bg,#fff);border:1px solid var(--line,#e6e8ee);border-radius:16px;padding:28px 24px;display:flex;flex-direction:column;gap:12px;text-align:center}#fm-gate h2{margin:4px 0 0;font-size:20px}#fm-gate p{margin:0;color:var(--mut,#6b7385);font-size:13px}#fm-gate input{border:1px solid var(--line,#e6e8ee);background:var(--bg,#fff);color:inherit;border-radius:10px;padding:11px 12px;font:inherit;direction:ltr;text-align:start}#fm-gate input:focus-visible,#fm-gate button:focus-visible{outline:2px solid #2f6fed;outline-offset:2px}#fm-gate button.go{background:var(--navy,#0f1a2e);color:var(--bg,#fff);border:0;border-radius:10px;padding:12px;font:inherit;font-weight:700;cursor:pointer}#fm-gate button.go:disabled{opacity:.6;cursor:wait}#fm-gate button.x{background:none;border:0;color:var(--mut,#6b7385);cursor:pointer;font:inherit;font-size:13px}#fm-err{color:#d92d3a;font-size:13px;min-height:18px;text-align:start;white-space:pre-wrap;word-break:break-word}";
+document.head.appendChild(st);
+const g=document.createElement("div");g.id="fm-gate";g.dir="rtl";
+g.innerHTML='<form autocomplete="on">'+LOGO.replace('<svg ','<svg style="margin:0 auto" ')+'<h2>FM noon</h2><p>سجّل دخولك عشان تفتح الشغل</p><input id="fm-em" type="email" name="email" autocomplete="username" placeholder="الإيميل" required><input id="fm-pw" type="password" name="password" autocomplete="current-password" placeholder="الباسورد" required><div id="fm-err" role="alert"></div><button class="go" type="submit">دخول</button>'+(force?'<button class="x" type="button">إلغاء</button>':'')+'</form>';
+document.body.appendChild(g);
+const f=g.querySelector("form"),err=g.querySelector("#fm-err"),go=g.querySelector(".go");
+if(force)g.querySelector(".x").onclick=()=>g.remove();
+f.onsubmit=async e=>{e.preventDefault();err.textContent="";
+if(/^ضع_/.test(FB.apiKey)){err.textContent="مفتاح apiKey لسه مكتوب \"ضع_apiKey_هنا\" في fm-sync.js. حط المفتاح الحقيقي وارفع الملف.";return}
+go.disabled=true;go.textContent="جاري الدخول...";
+try{const j=await post("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+FB.apiKey,{email:g.querySelector("#fm-em").value.trim(),password:g.querySelector("#fm-pw").value,returnSecureToken:true});
+localStorage.setItem("fm-sync",JSON.stringify({rt:j.refreshToken}));localStorage.removeItem("fm-shadow");exp=0;await sync();location.reload()}
+catch(x){err.textContent=msgOf(x);go.disabled=false;go.textContent="دخول"}};
+setTimeout(()=>g.querySelector("#fm-em").focus(),50)}
+bar.onclick=()=>{if(J("fm-sync",null)){if(confirm("تسجيل الخروج؟")){localStorage.removeItem("fm-sync");localStorage.removeItem("fm-shadow");localStorage.removeItem("fm-session");location.reload()}}else gate(true)};
+if(!J("fm-sync",null)&&!/technician/i.test(location.pathname))gate(false);
+async function tok(){if(Date.now()>exp){const j=await post("https://securetoken.googleapis.com/v1/token?key="+FB.apiKey,{grant_type:"refresh_token",refresh_token:J("fm-sync").rt});token=j.id_token;exp=Date.now()+3e6}return token}
+const pu=async id=>FB.db.replace(/\/$/,"")+"/photos/"+id+".json?auth="+await tok();
+window.fmPhoto={put:async(id,d)=>{const r=await fetch(await pu(id),{method:"PUT",body:JSON.stringify(d)});if(!r.ok)throw 1},get:async id=>{const r=await fetch(await pu(id));return r.ok?r.json():null}};
+window.fmSync=async()=>{exp=0;for(let i=0;i<40&&busy;i++)await new Promise(r=>setTimeout(r,250));await sync()};
+sync();setInterval(sync,20000);
+})();
