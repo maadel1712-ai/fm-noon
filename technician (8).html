@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><title>FM noon – الفني</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f3f8;color:#0f1a2e;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:15px}
+main{max-width:520px;margin:auto;padding:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.logo{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#ffe600;font-weight:700;margin-inline-end:8px}
+.card{background:#fff;border:1px solid #e3e6ee;border-radius:16px;padding:14px;margin-bottom:10px}
+h1{font-size:22px;margin:4px 0 10px}.mut{color:#6b7385;font-size:13px}
+.row{display:flex;gap:8px;margin-bottom:10px}.row>*{flex:1;min-width:0}
+button,input,select,textarea{font:inherit;border:1px solid #c3c8d4;border-radius:10px;padding:11px;background:#fff;color:inherit}
+input,select,textarea{width:100%;margin-bottom:10px}button{cursor:pointer}
+.on,.main{background:#2563eb;border-color:#2563eb;color:#fff;font-weight:600}
+.main{width:100%;margin-bottom:6px;padding:13px}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.box{text-align:start;border-radius:16px;padding:14px;border:2px solid #e3e6ee}
+.box b{display:block;font-size:30px}.box span{display:block;font-weight:600}.box small{display:block;color:#6b7385}
+.box.sel{border-color:#2563eb;background:#e9f0ff}.box small.late{color:#b91c1c}
+.item{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #eee}.item input{width:22px;height:22px;margin:0;flex:none}
+.late{color:#b91c1c;font-weight:600}.ok{color:#15803d;font-weight:600}
+.err{color:#b91c1c;margin-bottom:8px}.demo{background:#fff1db;border-radius:10px;padding:10px;margin-bottom:10px;font-size:13px}
+summary{cursor:pointer;font-weight:600}details[open] summary{margin-bottom:10px}
+[hidden]{display:none!important}
+.rr{padding:10px 0;border-bottom:1px solid #eee}.rr b{display:block;margin-bottom:6px}.rr input,.rr select{margin-bottom:6px}
+.mwrap{position:relative}#burger{font-size:22px;line-height:1;padding:9px 14px}
+#menu{position:absolute;inset-inline-end:0;top:calc(100% + 6px);z-index:20;min-width:190px;background:#fff;border:1px solid #e3e6ee;border-radius:14px;padding:6px;box-shadow:0 10px 28px #0f1a2e33}
+#menu button{display:block;width:100%;border:0;text-align:start}#out{color:#b91c1c}
+.top{justify-content:center;text-align:center}main>.top{position:relative;min-height:46px}main>.top .mwrap{position:absolute;inset-inline-end:0;top:0}.top>div:empty{display:none!important}
+#ad{width:min(94vw,480px);border:0;border-radius:16px;padding:16px;max-height:90vh}#ad table{width:100%;border-collapse:collapse;margin-bottom:10px;font-size:14px}#ad th,#ad td{padding:8px 4px;border-bottom:1px solid #eee;text-align:start}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%23ffe600%22/%3E%3Cpath%20d%3D%22M5%2017%2020%205l15%2012%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20transform%3D%22translate%2814%2010.5%29%20scale%28.5%29%22%20fill%3D%22%23111%22%20d%3D%22M22.7%2019l-9.1-9.1c.9-2.3.4-5-1.5-6.900C10.100%201%207.100.6%204.700%201.700L9%206%206%209%201.600%204.700C.4%207.100.9%2010.100%202.900%2012.100c1.900%201.900%204.600%202.400%206.900%201.500l9.100%209.100c.4.4%201%20.4%201.400%200l2.300-2.300c.5-.4.5-1.100.1-1.400z%22/%3E%3Ctext%20x%3D%2220%22%20y%3D%2235%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%20fill%3D%22%23111%22%3EFM%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<main>
+<div class="top"><div><span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="100%" height="100%"><rect width="40" height="40" rx="10" fill="#ffe600"/><path d="M5 17 20 5l15 12" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(14 10.5) scale(.5)" fill="#111" d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.900C10.100 1 7.100.6 4.700 1.700L9 6 6 9 1.600 4.700C.4 7.100.9 10.100 2.900 12.100c1.900 1.900 4.600 2.400 6.900 1.500l9.100 9.100c.4.4 1 .4 1.400 0l2.300-2.300c.5-.4.5-1.100.1-1.400z"/><text x="20" y="35" font-family="Arial,sans-serif" font-size="12" font-weight="900" text-anchor="middle" fill="#111">FM</text></svg></span><b>FM noon</b></div><div style="display:flex;gap:8px"></div><div class="mwrap"><button id="burger" aria-label="القائمة" aria-expanded="false">☰</button><div id="menu" hidden><button id="lang"></button><button id="req" hidden></button><button id="myatt" hidden></button><button id="out" hidden></button></div></div></div>
+<div id="app"></div>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+const T={
+ar:{title:"FM noon – الفني",other:"English",space:"مساحة عمل الفني",login:"تسجيل الدخول",phone:"رقم الموبايل",send:"إرسال الكود",code:"اكتب الكود (6 أرقام)",verify:"دخول",back:"تغيير الرقم",demo:"وضع تجريبي: لسه مفيش رسائل SMS. الكود بتاعك",nouser:"الرقم ده مش مسجل. كلم المدير يضيفك.",badcode:"الكود غلط.",hi:"أهلاً",logout:"خروج",site:"الموقع",ppm:"الصيانات",read:"القراءات",tasks:"المهام",daily:"تسجيل الأعمال اليومية",due:"مستحقة",late:"متأخرة",today:"النهارده",all:"الكل",pending:"لسه",logged:"اتسجل النهارده",search:"ابحث بالأصل أو المهمة",dueOn:"الميعاد",doneToday:"✓ اتعملت النهارده",what:"ملاحظات / عملت إيه؟",done:"تم التنفيذ",partial:"فيه بنود في التشيك ليست مش متعلّم عليها. تسجل الصيانة برضو؟",nochk:"مفيش تشيك ليست للصيانة دي.",chk:"تشيك ليست",missed:"ما اتعملش",noppm:"مفيش صيانات مسندة ليك هنا.",noread:"مفيش قراءات مسندة ليك هنا.",notask:"مفيش مهام مسندة ليك هنا.",value:"القراءة",saveRead:"حفظ القراءة",needVal:"اكتب القراءة.",lastRead:"آخر قراءاتك",other_read:"قراءة غير مسندة",point:"النقطة / العداد",unit:"الوحدة",needPoint:"اكتب النقطة والقراءة.",work:"عملت إيه النهارده؟",save:"حفظ",needWork:"اكتب الشغل الأول.",empty:"مفيش حاجة مسجلة.",hist:"السجل",shiftList:"تشيك ليست الشيفت",saveList:"حفظ التشيك ليست",savedBy:"اتحفظت بواسطة",fail:"الحفظ فشل","صباحي":"صباحي","مسائي":"مسائي","ليلي":"ليلي"},
+en:{title:"FM noon – Technician",other:"العربية",space:"Technician workspace",login:"Sign in",phone:"Mobile number",send:"Send code",code:"Enter the 6-digit code",verify:"Sign in",back:"Change number",demo:"Demo mode: no SMS yet. Your code is",nouser:"This number is not registered. Ask your manager to add you.",badcode:"Wrong code.",hi:"Hello",logout:"Sign out",site:"Site",ppm:"Maintenance",read:"Readings",tasks:"Tasks",daily:"Daily work log",due:"due",late:"Overdue",today:"Today",all:"All",pending:"pending",logged:"logged today",search:"Search asset or task",dueOn:"Due",doneToday:"✓ Done today",what:"Notes / what did you do?",done:"Mark done",partial:"Some checklist items are not ticked. Record the job anyway?",nochk:"No checklist for this job.",chk:"Checklist",missed:"Not done",noppm:"No maintenance assigned to you here.",noread:"No readings assigned to you here.",notask:"No tasks assigned to you here.",value:"Reading",saveRead:"Save reading",needVal:"Enter the reading.",lastRead:"Your latest readings",other_read:"Unassigned reading",point:"Point / meter",unit:"Unit",needPoint:"Enter the point and the reading.",work:"What did you do today?",save:"Save",needWork:"Write the work first.",empty:"Nothing recorded.",hist:"History",shiftList:"Shift checklist",saveList:"Save checklist",savedBy:"Saved by",fail:"Saving failed","صباحي":"Morning","مسائي":"Evening","ليلي":"Night"}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){alert(t.fail)}};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const site=k=>{const o=get(k,{});o.CFC3=o.CFC3||[];o.CFC4=o.CFC4||[];let n=0;[...o.CFC3,...o.CFC4].forEach(x=>{if(!x.id){x.id=uid();n++}});if(n)put(k,o);return o};
+const norm=s=>String(s).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"").replace(/^(00)?20(?=1\d{9}$)/,"0");
+const now=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16);
+const day=()=>now().slice(0,10);
+const nextDue=(last,f,days)=>{const [y,m,d]=last.split("-").map(Number);
+if(f=="wk"){const ds=(days&&days.length?days:[0,1,2,3,4,5,6]).map(Number);for(let i=1;i<=7;i++){const z=new Date(Date.UTC(y,m-1,d+i));if(ds.includes(z.getUTCDay()))return z.toISOString().slice(0,10)}}
+const n=+f.slice(1);
+const x=f[0]=="d"?new Date(Date.UTC(y,m-1,d+n)):new Date(Date.UTC(y,m-1+n,Math.min(d,new Date(Date.UTC(y,m+n,0)).getUTCDate())));
+return x.toISOString().slice(0,10)};
+let L=(()=>{try{return localStorage.getItem("fm-lang")||"ar"}catch(e){return "ar"}})(),t=T[L];
+let P="ppm",F="",flt="all",q="",date=day(),shift="صباحي",me=null;
+const userBy=p=>get("fm-users",[]).find(u=>u.phone&&u.phone==p&&!u.off&&u.role!="mgr");
+
+Object.assign(T.ar,{sendFail:"مقدرناش نبعت الكود",nofb:"مكتبة الدخول ماتحملتش. اتأكد من النت وحدّث الصفحة.",wait:"استنى...",badphone:"اكتب رقم موبايل صحيح."});
+Object.assign(T.en,{sendFail:"Could not send the code",nofb:"Sign-in library failed to load. Check your connection and reload.",wait:"Please wait...",badphone:"Enter a valid mobile number."});
+let fbAuth=null,signup=false,typed="";
+Object.assign(T.ar,{pass:"كلمة السر (6 على الأقل)",pass2:"أكد كلمة السر",signin:"دخول",create:"إنشاء الحساب",toNew:"حساب جديد",toOld:"عندي حساب",short:"كلمة السر أقل من 6.",nomatch:"كلمتين السر مش زي بعض.",wait2:"حسابك في انتظار موافقة المدير. ابعتله رقمك، ولما يضيفك ادخل تاني."});
+Object.assign(T.en,{pass:"Password (min 6)",pass2:"Confirm password",signin:"Sign in",create:"Create account",toNew:"New account",toOld:"I have an account",short:"Password is shorter than 6.",nomatch:"Passwords do not match.",wait2:"Waiting for manager approval. Send your number to the manager, then sign in again."});
+const e164=p=>/^01\d{9}$/.test(p)?"+20"+p.slice(1):"";
+function fbInit(){if(!window.firebase)return false;if(!fbAuth){firebase.initializeApp({apiKey:FB.apiKey,authDomain:"fm-noon-2ad17.firebaseapp.com",projectId:"fm-noon-2ad17"});fbAuth=firebase.auth()}return true}
+const fbErr=e=>{const c=String(e&&e.code||e),ar=L=="ar";
+if(/invalid-credential|invalid-login|wrong-password|user-not-found/.test(c))return ar?"الرقم أو كلمة السر غلط.":"Wrong number or password.";
+if(/email-already-in-use/.test(c))return ar?"الرقم ده ليه حساب. ادخل بكلمة السر أو كلم المدير.":"This number already has an account.";
+if(/too-many/.test(c))return ar?"محاولات كتير. استنى شوية.":"Too many attempts.";
+if(/network/.test(c))return ar?"مفيش اتصال بالنت.":"No connection.";
+if(/operation-not-allowed/.test(c))return ar?"فعّل Email/Password في Firebase.":"Enable Email/Password in Firebase.";
+return(ar?"حصلت مشكلة":"Something went wrong")+" ("+c+")"};
+async function submit(){
+const phone=norm($("tel").value),pw=$("pw").value,p=e164(phone);typed=phone;
+if(!p)return login(t.badphone);
+if(pw.length<6)return login(t.short);
+if(signup&&pw!==$("pw2").value)return login(t.nomatch);
+if(!fbInit())return login(t.nofb);
+const g=$("go");g.disabled=true;g.textContent=t.wait;
+try{const email=p.slice(1)+"@tech.fmnoon.app";
+const r=await(signup?fbAuth.createUserWithEmailAndPassword(email,pw):fbAuth.signInWithEmailAndPassword(email,pw));
+localStorage.setItem("fm-sync-t",JSON.stringify({rt:r.user.refreshToken}));localStorage.removeItem("fm-shadow-t");put("fm-session",phone);
+if(document.activeElement)document.activeElement.blur();
+await window.fmSync();
+if(!userBy(phone)){["fm-sync-t","fm-session","fm-shadow-t"].forEach(k=>localStorage.removeItem(k));try{await fbAuth.signOut()}catch(_){}signup=false;return login(t.wait2)}
+F="";draw()}
+catch(e){login(fbErr(e))}}
+function login(err){
+const inp=(id,type,ph,ac)=>`<input id="${id}" type="${type}" placeholder="${ph}" autocomplete="${ac}" dir="ltr">`;
+$("app").innerHTML=`<div class="card"><h1>${signup?t.toNew:t.login}</h1><div class="mut" style="margin-bottom:10px">${t.space}</div>`+
+inp("tel","tel",t.phone,"username")+inp("pw","password",t.pass,signup?"new-password":"current-password")+(signup?inp("pw2","password",t.pass2,"new-password"):"")+
+`<div class="err" role="alert">${esc(err||"")}</div><button class="main" id="go">${signup?t.create:t.signin}</button><button class="main" id="alt" style="background:#fff;color:#0f1a2e">${signup?t.toOld:t.toNew}</button></div>`;
+$("tel").value=typed;$("go").onclick=submit;
+$("alt").onclick=()=>{typed=$("tel").value;signup=!signup;login()};
+["tel","pw","pw2"].forEach(i=>$(i)&&($(i).onkeydown=e=>{if(e.key=="Enter")$("go").click()}))}
+
+const mine=k=>site(k)[F].filter(x=>x.to==me.phone&&(!x.days||!x.days.length||x.days.includes(new Date().getDay())));
+const myLogs=()=>site("fm-daily")[F].filter(x=>x.by==me.phone);
+const readDue=x=>x.last?nextDue(x.last,x.freq,x.days):day();
+
+function draw(){
+t=T[L];document.documentElement.lang=L;document.documentElement.dir=L=="ar"?"rtl":"ltr";document.title=t.title;$("lang").textContent=t.other;
+me=localStorage.getItem("fm-sync-t")?userBy(get("fm-session","")):null;
+$("req").hidden=!me;$("req").textContent=L=="ar"?"طلب":"Request";
+$("out").hidden=$("myatt").hidden=!me;$("out").textContent=t.logout;$("myatt").textContent=L=="ar"?"جدول حضوري":"My attendance";
+ if(!me)return login();
+const sites=me.site=="all"?["CFC3","CFC4"]:[me.site];
+if(!sites.includes(F))F=sites[0];
+const tp=me.tp||["ppm","read","tasks","daily","fault","att"];if(P!="hist"&&!tp.includes(P))P=tp.find(k=>k!="att")||"hist";
+const d=day(),ppm=mine("fm-ppm").map(x=>nextDue(x.last,x.freq,x.days)),rd=mine("fm-readpts").map(readDue),tk=mine("fm-daily").filter(x=>!x.done),lg=myLogs().filter(x=>x.date==d);
+const sub=a=>{const late=a.filter(x=>x<d).length;return `<small class="${late?"late":""}">${a.filter(x=>x<=d).length} ${t.due}${late?` · ${late} ${t.late}`:""}</small>`};
+const box=(k,n,s)=>`<button class="box ${P==k?"sel":""}" data-p="${k}"><b>${n}</b><span>${t[k]}</span>${s}</button>`;
+$("app").innerHTML=`<div class="card top" style="margin-bottom:10px"><div><div class="mut">${t.hi}</div><b>${esc(me.name)}</b></div></div>
+<label class="mut">${t.site}<select id="site">${sites.map(s=>`<option ${s==F?"selected":""}>${s}</option>`).join("")}</select></label>
+<div class="boxes">${box("ppm",ppm.length,sub(ppm))}${box("read",rd.length,sub(rd))}${box("tasks",tk.length,`<small>${t.pending}</small>`)}${box("daily",lg.length,`<small>${t.logged}</small>`)}</div>
+<button class="main" data-p="fault" style="margin-bottom:10px;background:#b91c1c;border-color:#b91c1c">⚠ ${L=="ar"?"بلّغ عن عطل":"Report a fault"}</button>
+<div id="att" class="card"></div>
+<div id="view"></div><button class="main ${P=="hist"?"":"ghost"}" data-p="hist" style="${P=="hist"?"":"background:#fff;color:#0f1a2e;border-color:#c3c8d4"}">${t.hist}</button>`;
+$("out").onclick=()=>{try{["fm-session","fm-sync-t","fm-shadow-t"].forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()};
+$("site").onchange=e=>{F=e.target.value;q="";draw()};
+document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{P=b.dataset.p;draw()});
+document.querySelectorAll("#app [data-p]").forEach(b=>{if(b.dataset.p!="hist"&&!tp.includes(b.dataset.p))b.remove()});
+vAtt();$("att").hidden=!tp.includes("att");
+({ppm:vPpm,read:vRead,tasks:vTasks,daily:vDaily,hist:vHist,fault:vFault})[P]()}
+
+
+function findAsset(q){q=q.trim().toLowerCase();if(!q)return null;const A=site("fm-assets");for(const s of["CFC3","CFC4"]){const lc=a=>String(a.code).toLowerCase(),x=A[s].find(a=>lc(a)==q)||(q.length>=6?A[s].find(a=>lc(a).includes(q)||q.includes(lc(a))):null);if(x)return{x,s,A}}return null}
+function vFault(){const ar=L=="ar",lab={ok:ar?"رجع شغال":"Working",fix:ar?"تحت الصيانة":"Under maintenance",off:ar?"خارج الخدمة":"Out of service"};
+$("view").innerHTML=`<div class="card"><b>${ar?"بلّغ عن عطل":"Report a fault"}</b><input id="fq" dir="ltr" placeholder="${ar?"رقم الأصل (Asset tag)":"Asset tag"}"><button class="main ghost" id="fscan" style="background:#fff;color:#0f1a2e;border-color:#c3c8d4">📷 ${ar?"مسح الباركود":"Scan barcode"}</button><div id="fres"></div></div>`;
+const show=()=>{const r=findAsset($("fq").value),o=$("fres");if(!r){o.innerHTML=$("fq").value.trim()?`<p class="mut">${ar?"الأصل ده مش موجود":"Asset not found"}</p>`:"";return}
+const x=r.x;o.innerHTML=`<p><b>${esc(String(x.name).replace(/\s*-\s*\d+$/,""))}</b><br><span class="mut">${esc(x.code)} · ${esc(x.cat||"")} · ${esc(x.loc||"")} · ${r.s}</span><br>${ar?"الحالة الحالية: ":"Now: "}<b>${lab[x.st||"ok"]}</b></p><select id="fst">${["fix","off","ok"].map(k=>`<option value="${k}">${lab[k]}</option>`).join("")}</select><input id="fnote" placeholder="${ar?"وصف العطل / ملاحظات":"Details"}"><button class="main" id="fsave">${ar?"حفظ البلاغ":"Save"}</button>`;
+$("fsave").onclick=()=>{x.st=$("fst").value;put("fm-assets",r.A);log((ar?"بلاغ أصل: ":"Asset: ")+x.name+" ("+x.code+") → "+lab[x.st],$("fnote").value.trim());alert(ar?"اتسجل البلاغ":"Saved");P="daily";draw()}};
+$("fq").oninput=show;
+$("fscan").onclick=async()=>{if(!("BarcodeDetector" in window)||!navigator.mediaDevices)return alert(ar?"الكاميرا مش مدعومة على المتصفح ده. اكتب الرقم.":"Scanning not supported here. Type the tag.");
+let st;try{st=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}})}catch(e){return alert(ar?"مفيش إذن للكاميرا":"No camera permission")}
+const ov=document.createElement("div");ov.style.cssText="position:fixed;inset:0;background:#000;z-index:999;display:flex;flex-direction:column";const v=document.createElement("video");v.style.cssText="flex:1;width:100%;object-fit:cover";v.srcObject=st;v.setAttribute("playsinline","");const c=document.createElement("button");c.textContent="✕";c.style.cssText="position:absolute;top:12px;inset-inline-end:12px;font-size:22px;padding:8px 14px";ov.append(v,c);document.body.appendChild(ov);v.play();
+const det=new BarcodeDetector(),end=()=>{clearInterval(iv);st.getTracks().forEach(t=>t.stop());ov.remove()};c.onclick=end;
+const iv=setInterval(async()=>{try{const b=await det.detect(v);if(b.length){$("fq").value=b[0].rawValue;end();show()}}catch(e){}},400)}}
+function log(task,note,d){const D=site("fm-daily");D[F].unshift({id:uid(),date:d||day(),task,who:me.name,by:me.phone,note,done:true,log:true});put("fm-daily",D)}
+const cards=a=>a.map(x=>`<div class="card"><b>${esc(x.task)}</b><div class="mut">${esc(x.date)}${x.note?" | "+esc(x.note):""}${x.result?" | "+esc(x.result):""}</div></div>`).join("")||`<p class="mut">${t.empty}</p>`;
+
+function vPpm(){const d=day(),all=mine("fm-ppm").map(x=>({...x,due:nextDue(x.last,x.freq,x.days)}));
+$("view").innerHTML=`<input id="q" placeholder="${t.search}" value="${esc(q)}"><div class="row">${["all","today","late"].map(k=>`<button class="${flt==k?"on":""}" data-f="${k}">${t[k]}</button>`).join("")}</div><div id="list"></div>`;
+const list=()=>{const r=all.filter(x=>(flt=="all"||(flt=="today"?x.due==d:x.due<d))&&(x.task+" "+x.asset).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>a.due.localeCompare(b.due));
+$("list").innerHTML=r.map(x=>`<div class="card" data-id="${x.id}"><b>${esc(x.task)}</b><div class="mut">${esc(x.asset)}</div><div class="${x.due<=d?"late":"mut"}">${t.dueOn} ${x.due}</div>${x.last==d?`<div class="ok">${t.doneToday}</div>`:""}
+<details><summary>${t.chk} (${(x.checklist||[]).length})</summary><input class="atag" placeholder="Asset tag / رقم المعدة">${(x.checklist||[]).map(c=>`<label class="item" style="display:block">${esc(c)}<select class="pa"><option value="">الحالة</option>${["سليم","يحتاج متابعة","عطلان","لا ينطبق"].map(v=>`<option>${v}</option>`).join("")}</select></label>`).join("")||`<p class="mut">${t.nochk}</p>`}<textarea rows="2" placeholder="${t.what}"></textarea><button class="main" data-done="${x.id}">${t.done}</button></details></div>`).join("")||`<p class="mut">${t.noppm}</p>`;
+document.querySelectorAll("[data-done]").forEach(b=>b.onclick=()=>{const card=b.closest(".card"),N=site("fm-ppm"),x=N[F].find(y=>y.id==b.dataset.done);if(!x)return draw();
+const items=x.checklist||[],ans=[...card.querySelectorAll("select.pa")].map(v=>v.value),tag=card.querySelector(".atag").value.trim();
+if(!tag)return alert("اكتب رقم المعدة");if(ans.some(v=>!v))return alert("جاوب على كل الأسئلة");
+const bad=items.map((c,i)=>ans[i]=="يحتاج متابعة"||ans[i]=="عطلان"?`${c}: ${ans[i]}`:"").filter(Boolean),
+note=[bad.join("، ")||"كله سليم",card.querySelector("textarea").value.trim()].filter(Boolean).join(" | ");
+const H=get("fm-pmlog",[]),pid=uid();H.push({id:pid,site:F,type:x.asset||x.task,tag,answers:items.map((c,i)=>[c,ans[i]]),note,by:me.name,time:now()});put("fm-pmlog",H);
+x.last=day();put("fm-ppm",N);log(x.task+" - "+x.asset,note);linkLog(pid);draw();saved("m",card)})};
+$("q").oninput=e=>{q=e.target.value;list()};
+document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{flt=b.dataset.f;draw()});list()}
+
+function linkLog(ref){const D=site("fm-daily");D[F][0].ref=ref;put("fm-daily",D)}
+function addReading(point,val,unit,note){const R=site("fm-readings");R[F].unshift({point,val,unit,time:now(),note:[note,me.name].filter(Boolean).join(" - "),by:me.phone});put("fm-readings",R)}
+function vRead(){const d=day(),recent=site("fm-readings")[F].filter(x=>x.by==me.phone).slice(0,5);
+$("view").innerHTML=(mine("fm-readpts").map(x=>`<div class="card"><b>${esc(x.point)}</b> <span class="mut">${esc(x.unit)}</span><div class="${readDue(x)<=d?"late":"mut"}">${t.dueOn} ${readDue(x)}</div>${x.last==d?`<div class="ok">${t.doneToday}</div>`:""}<input type="number" step="any" placeholder="${t.value}"><input placeholder="${t.what}"><button class="main" data-rs="${x.id}">${t.saveRead}</button></div>`).join("")||`<p class="mut">${t.noread}</p>`)+
+`<details class="card"><summary>${t.other_read}</summary><input id="rp" placeholder="${t.point}"><input id="rv" type="number" step="any" placeholder="${t.value}"><input id="ru" placeholder="${t.unit}"><input id="rn" placeholder="${t.what}"><button class="main" id="rs">${t.saveRead}</button></details>`+
+(recent.length?`<h1>${t.lastRead}</h1>`+recent.map(x=>`<div class="card"><b>${esc(x.point)}: ${esc(x.val)} ${esc(x.unit)}</b><div class="mut">${esc(x.time.replace("T"," "))}</div></div>`).join(""):"");
+document.querySelectorAll("[data-rs]").forEach(b=>b.onclick=()=>{const [v,n]=b.closest(".card").querySelectorAll("input");if(v.value==="")return alert(t.needVal);
+const A=site("fm-readpts"),x=A[F].find(y=>y.id==b.dataset.rs);if(!x)return draw();x.last=day();put("fm-readpts",A);addReading(x.point,v.value,x.unit,n.value.trim());const box=b.closest(".card");draw();saved("r",box)});
+$("rs").onclick=()=>{const p=$("rp").value.trim(),v=$("rv").value;if(!p||v==="")return alert(t.needPoint);addReading(p,v,$("ru").value.trim(),$("rn").value.trim());const box=$("rs").closest(".card");draw();saved("r",box)}}
+
+function vTasks(){const a=mine("fm-daily"),open=a.filter(x=>!x.done),fin=a.filter(x=>x.done&&x.doneOn==day());
+$("view").innerHTML=(open.map(x=>`<div class="card"><b>${esc(x.task)}</b><div class="mut">${esc(x.date)}${x.note?" | "+esc(x.note):""}</div><input placeholder="${t.what}"><button class="main" data-td="${x.id}">${t.done}</button></div>`).join("")||`<p class="mut">${t.notask}</p>`)+
+(fin.length?`<h1>${t.doneToday}</h1>`+cards(fin):"");
+document.querySelectorAll("[data-td]").forEach(b=>b.onclick=()=>{const D=site("fm-daily"),x=D[F].find(y=>y.id==b.dataset.td);if(!x)return draw();
+x.done=true;x.doneOn=day();x.result=b.closest(".card").querySelector("input").value.trim();if(pend.length)x.pics=(x.pics||[]).concat(pend);put("fm-daily",D);const box=b.closest(".card");draw();saved("t",box)})}
+
+function vDaily(){const items=get("fm-checklist",[]).filter(x=>(x.site=="all"||x.site==F)&&(x.shift=="all"||x.shift==shift)),all=get("fm-checklist",[]).some(x=>x.site=="all"||x.site==F),
+key=[F,date,shift,me.phone].join("|"),log_=get("fm-checklog",{}),s=log_[key]||{ok:[],note:""};
+$("view").innerHTML=`<div class="card"><textarea id="work" rows="4" placeholder="${t.work}"></textarea><button class="main" id="ws">${t.save}</button></div>`+cards(myLogs().filter(x=>x.log&&x.date==day()))+
+(all?`<details class="card" id="sl"><summary>${t.shiftList}</summary><div class="row"><input id="cd" type="date" value="${date}"><select id="cs">${["صباحي","مسائي","ليلي"].map(v=>`<option value="${v}" ${v==shift?"selected":""}>${t[v]}</option>`).join("")}</select></div>
+${items.map(x=>`<label class="item"><input type="checkbox" value="${esc(x.text)}" ${s.ok.includes(x.text)?"checked":""}>${esc(x.text)}</label>`).join("")}<textarea id="cn" rows="2" placeholder="${t.what}">${esc(s.note)}</textarea><button class="main" id="cv">${t.saveList}</button><div class="mut">${s.who?t.savedBy+" "+esc(s.who):""}</div></details>`:"");
+$("ws").onclick=()=>{const w=$("work").value.trim();if(!w)return alert(t.needWork);log(w,"");const box=$("ws").closest(".card");draw();saved("w",box)};
+if(!all)return;
+const reopen=()=>{vDaily();$("sl").open=true};
+$("cd").onchange=e=>{date=e.target.value||date;reopen()};$("cs").onchange=e=>{shift=e.target.value;reopen()};
+$("cv").onclick=()=>{const ok=[...document.querySelectorAll("#sl .item input:checked")].map(c=>c.value),note=$("cn").value.trim();
+log_[key]={ok,note,who:me.name};put("fm-checklog",log_);log(`${t.shiftList} ${t[shift]}: ${ok.length}/${items.length}`,note,date);draw();$("sl").open=true}}
+
+function vAtt(){const d=day(),A=get("fm-attend",[]),r=A.find(x=>x.phone==me.phone&&x.date==d&&x.site==F),ar=L=="ar",hm=new Date().toTimeString().slice(0,5);
+$("att").innerHTML=(r?`<div class="mut">${ar?"حضور":"In"}: <b dir="ltr">${esc(r.in)}</b>${r.out?` · ${ar?"انصراف":"Out"}: <b dir="ltr">${esc(r.out)}</b>`:""}</div>`:"")+(r&&r.out?"":`<button class="main" id="atb">${r?(ar?"تسجيل انصراف":"Check out"):(ar?"تسجيل حضور":"Check in")}</button>`);
+if($("atb"))$("atb").onclick=()=>{if(r)r.out=hm;else A.push({phone:me.phone,date:d,site:F,in:hm,out:""});put("fm-attend",A);draw()}}
+
+function vHist(){$("view").innerHTML=cards(myLogs().filter(x=>x.done))}
+
+$("lang").onclick=()=>{L=L=="ar"?"en":"ar";try{localStorage.setItem("fm-lang",L)}catch(e){}draw()};
+window.addEventListener("storage",()=>{if(!document.querySelector("[data-shot],.fw")&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))draw()});
+const PM={"ماتور البوابات": ["التاكيد على سلامة تثبيت الماتور", "التاكيد على التزييت", "التاكيد على النضافة", "التاكيد على سلامة الكابلات", "التاكيد على سلامة لوحة الكهرباء"], "مكن تقطيع الكرتون": ["تشغيل المكنة", "التاكد من سلامة التوصيلات الكهربية", "التاكد من عمل مفتاح الطوارئ ان وجد", "التاكد من نظافة المكن", "التاكيد على سلامة التشغيل", "التاكد من التعامل الصحيح من قبل الافراد"], "الهاندات الكهرباء والريتشات": ["التاكد من سلامة الهيكل الخارجى للمعدة", "التاكد من نظافة المعدة", "التاكد من سلامة الوصلات الكهربائية", "التاكد من سلامة العجل", "التاكد من عمل ميكانزم الرفع والنزول", "التاكد من عمل ميكانزم السايد شيفت ان وجد", "التاكد من عمل ميكانزم ميلان الشوك ان وجد", "التاكد من عمل الشاحن", "التاكد من سلامة البطاريات", "التاكد من عدم وجود اى تسريب زيت (فى حالة وجود خراطيم)", "التاكد من عدم وجود اى تسريب مية البطاريات", "التاكد من عمل المعدة وعدم ظهور اى اعطال", "التاكد من عمل الفنار ان وجد", "التاكد من عمل انذار التنبيه ان وجد", "التاكد من عمل كشافات الإضاءة ان وجدت", "التاكد من عمل الكاميرا ان وجدت", "التاكد من سلامة المرايات ان وجدت", "التاكد من سلامة حزام الامان ان وجد", "التاكد من سلامة شبكة الامان ان وجد", "التاكد من وجود طفاية فى حالة احتياجها"], "الدوكات": ["التاكيد على عمل الابواب", "التاكيد على سلامة الابواب", "التاكيد على سلامة الواير", "التاكيد على سلامة البكر الحامل للواير", "التاكيد على سلامة الماتور وعمله", "التاكيد على سلامة عمود الماتور", "التاكيد على سلامة تثبيت الماتور", "التاكيد على سلامة الفرامل وعملها", "التاكيد على سلامة وحدة الكنترول", "التاكيد على سلامة مفتاح الطوارئ وعمله", "التاكيد على سلامة الرامب ان وجد", "التاكيد على عمل الرامب ان وجد", "التاكيد على عمل لسان الرامب ان وجد", "التاكيد على تثبيت وسلامة صدادات الدوكات ان وجدت"], "الاسانسير": ["التاكد من سلامة الابواب الاساسية و المفصلات", "التاكد من سلامة اقفال الابواب الاساسية", "التاكد من سلامة الابواب الداخلية والمفصلات ان وجدت", "التاكد من سلامة حساسات الابواب الداخلية ان وجدت", "التاكد من سلامة ازرار الابواب وعملها", "التاكد من سلامة ازرار الطوارئ وعملها", "التاكد من سلامة اللوحة الرئيسية والمفاتيح الخاصة بها"], "التروليات والبنزات": ["التاكيد على سلامة العجل", "التاكيد على سلامة الجسم", "التاكيد على سلامة الشبك ان وجد", "التاكيد على سلامة الدهان"], "المراوح": ["التاكيد على عمل المروحة", "التاكيد على سلامة الماتور", "التاكيد على سلامة الجسم الخارجى", "التاكيد على سلامة الريش", "التاكيد على سلامة التثبيت", "التاكيد على سلامة الوصلات الكهربائية", "التاكيد على نظافة المروحة"], "الكراسي والسلالم": ["التاكد من سلامة الهيكل الخارجى", "التاكد من سلامة اللحامات والتربيطات", "التاكد من سلامة العجل ان وجد", "التاكد من نظافة الكرسى"], "مبردات المياه": ["التاكيد على عمل المبرد", "التاكيد على نظافة المبرد", "التاكيد على سلامة جسم المبرد", "التاكيد على عدم وجود تسريب", "التاكيد على سلامة الوصلات الكهربائية"], "الاستيشنات": ["التاكيد على سلامة الهيكل الخارجى", "التاكيد على سلامة اللحامات", "التاكيد على سلامة حامل الكاميرا ان وجد", "التاكيد على سلامة حامل الاستريتش ان وجد", "التاكيد على سلامة حامل الشاشة ان وجد", "التاكيد على سلامة الفنار ان وجد"], "الترابيزات الحديد": ["التاكيد على نظافة الترابيزة", "التاكيد على سلامة سطح الترابيزة", "التاكيد على سلامة ارجل الترابيزة"], "الهندات": ["التاكيد على سلامة العجل", "التاكيد على عمل ميكانزم التنزيل", "التاكيد على عمل ميكانزم الرفع", "التاكيد على سلامة الهاند"], "مبردات الهواء": ["التاكيد على عمل المبرد", "التاكيد على سلامة الهيكل الخارجى", "التاكيد على عدم وجود تسريب مياه", "التاكيد على سلامة الوصلات الكهربائية", "التاكيد على نظافة الفلاتر و الجهاز"], "لوح الكهرباء": ["التاكيد على سلامة الجسم الخارجى", "التاكيد على سلامة القفل", "التاكيد على سلامة مفاتيح الكهرباء والوصلات الكهربائية", "التاكيد على نظافة اللوحة"], "اللوكرات": ["التاكيد على سلامة الهيكل الخارجى", "التاكيد على سلامة الرزة", "التاكيد على سلامة المفصلات", "التاكيد على سلامة الابواب"], "التاورات": ["التاكيد على حالة الكشافات و تثبيتها", "التاكيد على حالة الارفف و تثبيتها", "التاكيد على حالة الارضيات", "التاكيد على حالة مواسير الحريق و تثبيتها", "التاكيد على حالة حساسات الحريق و تثبيتها", "التاكيد على حالة كواسر الحريق و تثبيتها", "التاكيد على حالة سراين الحريق و تثبيتها", "التاكيد على حالة لوحة الحريق وعدم وجود اعطال", "التاكيد على حالة الرشاشات مع تاكيد تركيب واقى الرشاش", "التاكيد على حالة الكاميرات وسلامة البوكسات وطريقة التثبيت", "التاكيد على حالة الاكسس بوينت ومواسير النتورك مع سلامة التثبيت"], "الحمامات": ["التاكد من سلامة الانارة", "التاكد من سلامة القواعد", "التاكيد على سلامة الاحواض", "التاكد من سلامة بلاعات الصرف", "التاكد من سلامة ابواب الحمامات", "التاكد من سلامة الصبانات ان وجد", "التاكد من سلامة حوامل المناديل ان وجد", "التاكد من سلامة المباول"], "الحوائط": ["التاكيد على حالة الارفف", "التاكيد على تثبيت الارفف جيدا", "التاكيد على تثبيت الشبك جيدا"], "الغرف": ["التاكيد على حالة الابواب", "التاكيد على حالة الانارة وعملها", "التاكيد على سلامة الارضيات", "التاكيد على سلامة الحوائط", "التاكيد على سلامة السقف", "التاكيد على سلامة الدولايب ان وجدت", "التاكيد على سلامة مبرد المياه ان وجد", "التاكيد على سلامة التكييف ان وجد", "التاكيد على سلامة الكراسى ان وجدت", "التاكيد على سلامة المكاتب ان وجدت", "التاكيد على نظافة الغرفة"]},RD=[["المرافق", [["عداد الكهرباء", "القراءة (kWh)", 1], ["عداد المياه", "القراءة (م³)", 0]]], ["المولد", [["المولد", "", 1], ["سولار المولد", "القراءة (لتر)", 0], ["مفاتيح المولد الداخلية", "", 1]]], ["الطلمبات", [["طلمبات الميه 1", "", 1], ["طلمبات الميه 2", "", 1], ["طلمبات الميه 3", "", 1], ["طلمبة الوكى", "القراءة (بار)", 1], ["طلمبة الكهرباء", "القراءة (بار)", 1], ["طلمبة الديزيل", "القراءة (بار)", 1], ["طلمبة الغاطس", "", 1]]], ["لوحات الفاير", [["اللوحة الرئيسية", "عدد الإنذارات", 1], ["لوحة البرج القديم", "عدد الإنذارات", 1], ["لوحة البرج الجديد", "عدد الإنذارات", 1]]], ["زونات الحريق (1 إلى 8)", [["زون 1", "القراءة (بار)", 1], ["زون 2", "القراءة (بار)", 1], ["زون 3", "القراءة (بار)", 1], ["البرج القديم زون 1", "القراءة (بار)", 1], ["البرج القديم زون 2", "القراءة (بار)", 1], ["البرج القديم زون 3", "القراءة (بار)", 1], ["زون 4", "القراءة (بار)", 1], ["زون 5", "القراءة (بار)", 1], ["البرج الجديد زون 1", "القراءة (بار)", 1], ["البرج الجديد زون 2", "القراءة (بار)", 1], ["البرج الجديد زون 3", "القراءة (بار)", 1], ["زون 6", "القراءة (بار)", 1], ["زون 7", "القراءة (بار)", 1], ["زون 8", "القراءة (بار)", 1]]], ["زونات الحريق (من 9)", [["البرج الجديد زون 4", "القراءة (بار)", 1], ["البرج الجديد زون 5", "القراءة (بار)", 1], ["البرج الجديد زون 6", "القراءة (بار)", 1], ["زون 9", "القراءة (بار)", 1], ["زون 10", "القراءة (بار)", 1], ["زون 11", "القراءة (بار)", 1]]], ["الأسانسيرات", [["أسانسير البرج القديم", "", 1], ["أسانسير البرج الجديد", "", 1]]], ["الريتش ترك", [["ريتش نون (Yale)", "عدد الساعات", 1], ["ريتش ايجار (Finet)", "عدد الساعات", 1]]], ["مكن التغليف", [["مكنة بابل NAF 52635", "", 1], ["مكنة بابل NAF 52636", "", 1], ["مكنة بابل NAF 53545", "", 1], ["مكنة فقاعة FAR 34857", "", 1], ["مكنة فقاعة FAR 27255", "", 1], ["مكنة فقاعة FAR 51820", "", 1]]], ["المعدات", [["صابر 1", "عدد الساعات", 1], ["صابر 4", "عدد الساعات", 1], ["حميده 1", "عدد الساعات", 1], ["Yale 1", "عدد الساعات", 1], ["Yale 2", "عدد الساعات", 1], ["Yale 3", "عدد الساعات", 1], ["Yale 4", "عدد الساعات", 1], ["Yale 5", "عدد الساعات", 1], ["فورك الكهرباء Noon", "", 1], ["حضان جديد", "", 1]]], ["الهاند باليت", [["هاند باليت 1 (Noon - F)", "", 1], ["هاند باليت 2 (Noon - F)", "", 1], ["هاند باليت 3 (Noon - F)", "", 1], ["هاند باليت 4 (Noon - Y)", "", 1], ["هاند باليت 5 (Noon - Y)", "", 1], ["هاند باليت 6 (Noon - Flex)", "", 1], ["هاند باليت 7 (Noon - Flex)", "", 1]]]];
+const ST=["سليم","يحتاج متابعة","عطلان","لا ينطبق"];
+const sel=a=>`<select ${a}><option value="">الحالة</option>${ST.map(s=>`<option>${s}</option>`).join("")}</select>`;
+const oldPpm=vPpm,oldRead=vRead;
+vPpm=()=>{oldPpm();
+$("view").insertAdjacentHTML("afterbegin",`<details class="card" id="pmf"><summary>فحص معدة (صيانة دورية)</summary><select id="pt"><option value="">اختار نوع المعدة</option>${Object.keys(PM).map(k=>`<option>${esc(k)}</option>`).join("")}</select><div id="pq"></div></details>`);
+$("pt").onchange=e=>{const k=e.target.value;if(!k){$("pq").innerHTML="";return}
+$("pq").innerHTML=`<input id="tag" placeholder="Asset tag / رقم المعدة">${PM[k].map(x=>`<label class="item" style="display:block">${esc(x)}${sel('class="pa"')}</label>`).join("")}<textarea id="pn" rows="2" placeholder="ملاحظات"></textarea><button class="main" id="ps">حفظ الفحص</button>`;
+$("ps").onclick=()=>{const tag=$("tag").value.trim(),a=[...document.querySelectorAll("#pq .pa")].map(x=>x.value);
+if(!tag)return alert("اكتب رقم المعدة");if(a.some(v=>!v))return alert("جاوب على كل الأسئلة");
+const bad=PM[k].map((x,i)=>a[i]==ST[1]||a[i]==ST[2]?`${x}: ${a[i]}`:"").filter(Boolean),note=[bad.join("، ")||"كله سليم",$("pn").value.trim()].filter(Boolean).join(" | ");
+const H=get("fm-pmlog",[]),pid=uid();H.push({id:pid,site:F,type:k,tag,answers:PM[k].map((q,i)=>[q,a[i]]),note,by:me.name,time:now()});put("fm-pmlog",H);const box=$("pmf");log(`فحص ${k} - ${tag}`,note);linkLog(pid);draw();saved("p",box)}}};
+vRead=()=>{oldRead();
+$("view").querySelectorAll("[data-rs]").forEach(b=>b.closest(".card").remove());
+$("view").querySelectorAll("p.mut").forEach(e=>{if(e.textContent==t.noread)e.remove()});
+const G=RD.filter(([g])=>(g=="المعدات"||g=="الهاند باليت")==(F=="CFC4"));
+$("view").insertAdjacentHTML("afterbegin",`<details class="card" id="rdf" open><summary>جولة القراءات ${F}</summary>${G.map(([g,I])=>`<details open><summary>${esc(g)}</summary>${I.map(([n,u,s])=>`<div class="rr" data-n="${esc(n)}" data-g="${esc(g)}" data-u="${esc(u)}"><b>${esc(n)}</b>${u?`<input type="number" step="any" placeholder="${esc(u)}">`:""}${s?sel(""):""}</div>`).join("")}</details>`).join("")}<select id="rshift"><option value="">اختار الوردية</option><option value="s1">الأولى (8 – 5)</option><option value="s2">التانية (4 – 1)</option><option value="s3">التالتة (11 – 8)</option></select><textarea id="rnote" rows="2" placeholder="ملاحظات"></textarea><button class="main" id="rsave">حفظ الجولة</button></details>`);
+$("rsave").onclick=()=>{if(!$("rshift").value)return alert("اختار الوردية الأول");const all=[...document.querySelectorAll(".rr")],v=all.map(e=>({g:e.dataset.g,n:e.dataset.n,u:e.dataset.u,v:e.querySelector("input")?.value||"",s:e.querySelector("select")?.value||""})),done=v.filter(x=>x.v!==""||x.s);
+if(!done.length)return alert("مفيش أي قراءة");
+const note=$("rnote").value.trim(),H=get("fm-rounds",[]),rid=uid();H.push({id:rid,site:F,by:me.name,time:now(),shift:$("rshift").value,items:done,note});put("fm-rounds",H);
+const A=site("fm-readpts");A[F].forEach(q=>{if(done.some(x=>x.n==q.point))q.last=day()});put("fm-readpts",A);
+done.filter(x=>x.v!=="").forEach(x=>addReading(x.n,x.v,(x.u.match(/\((.*)\)/)||[])[1]||x.u,x.s));
+const bad=done.filter(x=>x.s==ST[1]||x.s==ST[2]).map(x=>`${x.n}: ${x.s}`);
+log(`جولة القراءات: ${done.length}/${v.length}`,[bad.join("، "),note].filter(Boolean).join(" | "));linkLog(rid);const box=$("rdf");draw();saved("g",box)}};
+
+draw();
+</script>
+<script>
+// صور الأعطال + مسح الـ Asset tag
+const BTN="background:#fff;color:#0f1a2e;border:1px solid #c3c8d4;border-radius:10px;padding:8px 12px;margin:4px 0 8px";
+const SAVE="[data-done],[data-td],#ws,#cv,#ps,#rsave,#fsave";let pend=[];
+const mk=(txt,fn)=>{const b=document.createElement("button");b.type="button";b.style.cssText=BTN;b.textContent=txt;b.onclick=e=>{e.preventDefault();fn(b)};return b};
+const snap=fn=>{const i=document.createElement("input");i.type="file";i.accept="image/*";i.capture="environment";i.onchange=()=>i.files[0]&&fn(i.files[0]);i.click()};
+const shrink=file=>new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.6))};im.onerror=no;im.src=u});
+const cam=(label,item)=>{const b=mk(label,()=>snap(async file=>{b.shot={data:await shrink(file),item};b.dataset.shot=1;b.textContent="✓ الصورة جاهزة (اضغط للتغيير)";keepShot(b)}));b.className="cam";return b};
+const faulty=(row,name,on)=>{let w=row.nextElementSibling;if(w&&w.classList.contains("fw"))w.remove();if(!on)return;w=document.createElement("div");w.className="fw";w.dataset.item=name;w.append(cam(row.classList.contains("rr")?"📷 صورة العطل (اختياري)":"📷 صور العطل (إجباري)",name));row.after(w)};
+function decorate(){
+document.querySelectorAll("#view .item:not([data-d])").forEach(r=>{const c=r.querySelector("input[type=checkbox]");if(!c)return;r.dataset.d=1;const name=r.textContent.trim();
+const x=mk("⚠ عطلان",b=>{const on=!b.dataset.on;b.dataset.on=on?1:"";b.style.background=on?"#fee2e2":"#fff";c.checked=false;c.disabled=on;faulty(x,name,on)});r.after(x)});
+document.querySelectorAll("#view "+SAVE.replace(/,/g,",#view ")).forEach(s=>{if(s.id!="fsave"&&!s.dataset.g){s.dataset.g=1;s.before(cam(s.id=="rsave"?"📷 صورة (اختياري)":s.id=="ws"||s.dataset.td?"📷 صورة (إجباري)":"📷 صورة للتشيك ليست (إجباري)","عام"))}})}
+new MutationObserver(decorate).observe($("app"),{childList:true,subtree:true});
+$("app").addEventListener("change",e=>{const s=e.target;
+if(s.matches("select.pa,.rr select")){const row=s.closest(".item,.rr");faulty(row,row.dataset.n||row.firstChild.textContent.trim(),s.value==ST[2])}});
+$("app").addEventListener("click",async e=>{const s=e.target.closest(SAVE);if(!s||s.dataset.go){if(s)delete s.dataset.go;return}
+const miss=s.id=="ws"&&!$("work").value.trim()?t.needWork:gaps(s);if(miss){e.stopImmediatePropagation();e.preventDefault();return alert(miss)}
+e.stopImmediatePropagation();e.preventDefault();
+const box=s.closest(".card[data-id],#sl,#pmf,#rdf,#view>.card")||$("view");
+const need=[...box.querySelectorAll(".fw")];
+if(s.id=="fsave"&&$("fst").value!="ok"&&!box.querySelector("[data-shot]")){if(!box.querySelector(".cam"))s.before(cam("📷 صور العطل (إجباري)",$("fq").value));return alert("لازم تصور العطل الأول")}
+if(s.id!="fsave"&&s.id!="rsave"&&![...box.querySelectorAll(".cam")].some(c=>c.shot&&c.shot.item=="عام"))return alert("لازم تصور صورة قبل الحفظ");
+if(s.id!="rsave"&&need.some(w=>!w.querySelector("[data-shot]")))return alert("لازم تصور كل بند عطلان");
+const label=s.textContent;s.disabled=true;s.textContent="جاري رفع الصور...";
+try{pend=[];for(const b of box.querySelectorAll("[data-shot]")){const p=b.shot;p.id=p.id||await upPhoto(p.data);pend.push({id:p.id,item:p.item})}
+pend.faults=need.map(w=>w.dataset.item)}
+catch(x){s.disabled=false;s.textContent=label;return alert("الصور ما اترفعتش، ومفيش حاجة اتحفظت. اتأكد من النت وجرب تاني ("+(x&&x.message||x)+")")}
+s.disabled=false;s.textContent=label;s.dataset.go=1;s.click();pend=[]},true);
+const oldLog=log;
+log=(task,note,d)=>{const f=pend.faults||[];oldLog(task,[note,f.length?"عطلان: "+f.join("، "):""].filter(Boolean).join(" | "),d);
+if(pend.length){const D=site("fm-daily");D[F][0].pics=pend.slice();put("fm-daily",D);pend=[]}};
+// المسح: المتصفح نفسه لو بيدعم، وإلا مكتبة احتياطية (آيفون)
+async function scanCode(done){
+const AC=window.AudioContext||window.webkitAudioContext;if(AC){window.beepAC=window.beepAC||new AC();window.beepAC.resume()}
+const beep=()=>{try{const c=window.beepAC,o=c.createOscillator(),g=c.createGain();o.frequency.value=1400;g.gain.value=.3;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.18)}catch(e){}navigator.vibrate&&navigator.vibrate(150)};
+const give=done;done=v=>{beep();v=String(v).trim();if(/:\/\/|\//.test(v))v=v.split(/[?#]/)[0].replace(/\/+$/,"").split("/").pop().trim();give(v)};
+if(document.getElementById("qrov"))return;
+const ov=document.createElement("div");ov.id="qrov";ov.style.cssText="position:fixed;inset:0;background:#000;color:#fff;z-index:999;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:10px;text-align:center";
+ov.innerHTML='<div>وجّه الكاميرا على الكود</div><div id="qrv" style="width:100%;max-width:520px;margin:auto"></div>';
+let q=null,started=false,closed=false;
+const end=async()=>{if(closed)return;closed=true;if(started)try{await q.stop()}catch(e){}ov.remove()};
+ov.append(mk("✕ إغلاق",end));document.body.append(ov);
+try{if(!window.Html5Qrcode)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js";s.onload=ok;s.onerror=no;document.head.append(s)});
+if(closed)return;q=new Html5Qrcode("qrv");
+await q.start({facingMode:"environment"},{fps:10,qrbox:(w,h)=>({width:Math.floor(w*.9),height:Math.floor(h*.5)})},text=>{if(closed)return;end();done(text)});
+started=true;if(closed)try{await q.stop()}catch(e){}}
+catch(e){await end();alert("الاسكنر ما فتحش. اتأكد إنك سمحت للكاميرا ومن النت، أو اكتب الرقم.")}}
+new MutationObserver(()=>{document.querySelectorAll(".atag:not([data-s])").forEach(i=>{i.dataset.s=1;i.after(mk("📷 مسح Asset tag بالكاميرا",()=>scanCode(c=>{i.value=c;i.dispatchEvent(new Event("input",{bubbles:true}))})))});const i=$("tag");if(i&&!i.dataset.s){i.dataset.s=1;i.after(mk("📷 مسح Asset tag بالكاميرا",()=>scanCode(c=>i.value=c)))}
+const fs=$("fscan");if(fs&&!fs.dataset.s){fs.dataset.s=1;fs.onclick=()=>scanCode(c=>{$("fq").value=c;$("fq").dispatchEvent(new Event("input"))})}}).observe($("app"),{childList:true,subtree:true});
+draw();
+</script>
+<script src="fm-sync.js"></script>
+<script>
+// مسودة: كل اللي بيتكتب بيتحفظ لحد ما يتبعت
+const FIELDS="input:not([type=file]):not(#q):not(#cd),select:not(#site):not(#cs),textarea";
+const dget=k=>{try{return JSON.parse(localStorage.getItem("fmd|"+k))}catch(e){return null}};
+const dput=(k,v)=>{try{localStorage.setItem("fmd|"+k,JSON.stringify(v))}catch(e){}};
+const scope=el=>{const c=el.closest(".rr,.card[data-id],.card")||$("view"),b=c.querySelector("[data-rs],[data-td]");
+return[me.phone,F,P,c.dataset.n||c.dataset.id||(b&&(b.dataset.rs||b.dataset.td))||c.id||(c.querySelector("button[id]")||{}).id||""].join("|")};
+const fkey=el=>scope(el)+"|"+(el.id||[...(el.closest(".rr,.card")||$("view")).querySelectorAll(FIELDS)].indexOf(el));
+const ckey=b=>scope(b)+"|cam|"+((b.closest(".fw")||{dataset:{item:"عام"}}).dataset.item);
+function keepShot(b){const k=ckey(b);b.dataset.k=k;dput(k,b.shot)}
+const keep=e=>{const el=e.target;if(!me||!el.matches(FIELDS))return;const k=fkey(el);el.dataset.k=k;dput(k,el.type=="checkbox"?el.checked:el.value)};
+$("app").addEventListener("input",keep);$("app").addEventListener("change",keep);
+$("app").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!b.textContent.includes("⚠ عطلان"))return;
+const k=scope(b)+"|bad|"+b.previousElementSibling.textContent.trim();b.previousElementSibling.dataset.bk=k;dput(k,!!b.dataset.on)});
+const openUp=el=>{for(let d=el.closest("details");d;d=d.parentElement.closest("details"))d.open=true};
+function restore(){if(!me)return;const v=$("view");if(!v)return;
+v.querySelectorAll(".item:not([data-r])").forEach(r=>{const x=r.nextElementSibling;if(!r.dataset.d||!x||x.tagName!="BUTTON")return;r.dataset.r=1;
+const k=scope(r)+"|bad|"+r.textContent.trim();r.dataset.bk=k;if(dget(k)&&!x.dataset.on){x.click();openUp(x)}});
+v.querySelectorAll(FIELDS).forEach(el=>{if(el.dataset.r)return;el.dataset.r=1;const k=fkey(el),val=dget(k);el.dataset.k=k;if(val===null||val===""||val===false)return;
+if(el.type=="checkbox")el.checked=val;else el.value=val;openUp(el);
+if(el.tagName=="SELECT")el.dispatchEvent(new Event("change",{bubbles:true}));if(el.id=="fq")el.dispatchEvent(new Event("input"))});
+v.querySelectorAll(".cam:not([data-r])").forEach(b=>{b.dataset.r=1;const k=ckey(b),p=dget(k);b.dataset.k=k;if(p){b.shot=p;b.dataset.shot=1;b.textContent="✓ الصورة جاهزة (اضغط للتغيير)";openUp(b)}})}
+new MutationObserver(restore).observe($("app"),{childList:true,subtree:true});restore();
+// فحص البنود الناقصة قبل أي رفع
+function gaps(s){const c=s.closest(".card[data-id],#pmf,#rdf");if(!c)return"";
+if(s.dataset.done){if(!c.querySelector(".atag").value.trim())return"اكتب رقم المعدة";const left=[...c.querySelectorAll("select.pa")].filter(v=>!v.value).length;return left?`فاضل ${left} بند من غير حالة.`:""}
+if(s.id=="rsave"){if(!$("rshift").value)return"اختار الوردية الأول";let n=0;c.querySelectorAll(".rr").forEach(r=>{const i=r.querySelector("input"),o=r.querySelector("select"),skip=o&&(o.value==ST[2]||o.value==ST[3]);const no=(o&&!o.value)||(i&&i.value===""&&!skip);r.style.background=no?"#fee2e2":"";if(no)n++});return n?`فاضل ${n} بند ناقص (متعلّمين بالأحمر).`:""}
+return""}
+// صور من غير نت: تستنى على الجهاز وتترفع لما النت يرجع
+const Q="fmq-photos",queue=()=>{try{return JSON.parse(localStorage.getItem(Q))||[]}catch(e){return[]}};
+async function upPhoto(data){if(navigator.onLine)return fmPhoto.put(data);
+const id="local-"+uid();localStorage.setItem(Q,JSON.stringify([...queue(),{id,data}]));return id}
+let flushing=false;
+async function flush(){if(flushing||!navigator.onLine||!window.fmPhoto)return;flushing=true;
+try{for(const p of queue()){const id=await fmPhoto.put(p.data),D=site("fm-daily");[...D.CFC3,...D.CFC4].forEach(x=>(x.pics||[]).forEach(q=>{if(q.id==p.id)q.id=id}));put("fm-daily",D);localStorage.setItem(Q,JSON.stringify(queue().filter(q=>q.id!=p.id)))}if(window.fmSync)window.fmSync()}catch(e){}flushing=false}
+window.addEventListener("online",flush);setInterval(flush,60000);setTimeout(flush,3000);
+const net=document.createElement("div");net.className="demo";net.textContent="مفيش نت. كمّل شغلك عادي، ومتقفلش الصفحة.";$("app").before(net);
+const netSet=()=>net.hidden=navigator.onLine;window.addEventListener("online",netSet);window.addEventListener("offline",netSet);netSet();
+// شاشة «تم»
+function saved(kind,box){if(box)box.querySelectorAll("[data-k],[data-bk]").forEach(el=>{try{localStorage.removeItem("fmd|"+el.dataset.k);localStorage.removeItem("fmd|"+el.dataset.bk)}catch(e){}});
+const d=document.createElement("dialog");d.style.cssText="width:min(90vw,360px);border:0;border-radius:16px;padding:20px;text-align:center";
+d.innerHTML=`<div style="font-size:54px;color:#15803d">✓</div><h1>تم الحفظ</h1>${navigator.onLine?"":'<p class="mut">متحفظ على الموبايل، وهيتبعت لما النت يرجع.</p>'}<div class="row" style="margin:0"><button class="main" id="fin">تم</button><button class="main" id="again" style="background:#fff;color:#0f1a2e">أخرى</button></div>`;
+document.body.append(d);d.showModal();d.onclose=()=>d.remove();
+d.querySelector("#again").onclick=()=>{d.close();if(kind=="p"){$("pmf").open=true}const el=$({p:"pmf",g:"rdf"}[kind]||"view");if(el)el.scrollIntoView()};
+d.querySelector("#fin").onclick=()=>{d.close();scrollTo(0,0)}}
+</script>
+<dialog id="rq" style="width:min(94vw,480px);border:0;border-radius:16px;padding:16px;max-height:90vh"></dialog>
+<script>
+$("req").onclick=()=>{const ar=L=="ar",w=(e,a)=>ar?a:e,d=$("rq"),all=()=>get("fm-requests",[]);
+const mgrs=get("fm-users",[]).filter(u=>u.role=="mgr"&&!u.off&&(u.site=="all"||u.site==F));
+const dn=v=>new Date(v+"T12:00:00").toLocaleDateString(ar?"ar-EG":"en-GB",{weekday:"long"});
+const ST={new:w("Pending","مستني الرد"),ok:w("Approved","اتوافق"),no:w("Rejected","اترفض")};
+const mine=all().filter(r=>r.phone==me.phone).reverse();
+d.innerHTML=`<h1>${w("Leave request","طلب إجازة")}</h1>
+<label>${w("Leave type","نوع الإجازة")}<select id="rtype">${[["Annual","سنوية"],["Casual","عارضة"],["Sick","مرضي"],["Other","أخرى"]].map(x=>`<option value="${x[1]}">${w(...x)}</option>`).join("")}</select></label>
+<label>${w("From","من يوم")} <b id="d1"></b><input type="date" id="rfrom" min="${day()}"></label>
+<label>${w("To","إلى يوم")} <b id="d2"></b><input type="date" id="rto" min="${day()}"></label>
+<label>${w("Reason","السبب")}<textarea id="rwhy" rows="3"></textarea></label>
+<label>${w("Send to manager","ابعت للمدير")}<select id="rmgr"><option value="">${w("Choose a manager","اختار المدير")}</option>${mgrs.map(u=>`<option value="${esc(u.phone)}">${esc(u.name)}</option>`).join("")}</select></label>
+<p id="rerr" style="color:#b91c1c">${mgrs.length?"":w("No managers found. Add one in Settings.","مفيش مدير متسجل. لازم يتضاف من الإعدادات.")}</p>
+<button class="main" id="rsend">${w("Send","إرسال")}</button><button class="main" style="background:#fff;color:#0f1a2e" id="rclose">${w("Close","إغلاق")}</button>
+${mine.map(r=>`<p class="mut">${esc(r.from)} → ${esc(r.to)} · ${esc(r.mgrName)} · <b>${ST[r.st]||""}</b></p>`).join("")}`;
+const q=i=>d.querySelector("#"+i);
+q("rfrom").onchange=()=>{const v=q("rfrom").value;q("d1").textContent=v?dn(v):"";q("rto").min=v;if(!q("rto").value||q("rto").value<v){q("rto").value=v;q("rto").onchange()}};
+q("rto").onchange=()=>{q("d2").textContent=q("rto").value?dn(q("rto").value):""};
+q("rclose").onclick=()=>d.close();
+q("rsend").onclick=()=>{const from=q("rfrom").value,to=q("rto").value,why=q("rwhy").value.trim(),mg=mgrs.find(u=>u.phone==q("rmgr").value);
+if(!from||!to||to<from||!why||!mg){q("rerr").textContent=w("Fill in the dates, reason and manager.","املا التاريخ والسبب واختار المدير.");return}
+put("fm-requests",[...all(),{id:Date.now()+"-"+me.phone,phone:me.phone,name:me.name,site:F,type:q("rtype").value,from,to,why,mgr:mg.phone,mgrName:mg.name,st:"new",at:new Date().toISOString()}]);
+d.close();if(window.fmSync)window.fmSync();alert(w("Request saved","الطلب اتسجل"))};
+d.showModal()};
+</script>
+<dialog id="ad"></dialog>
+<script>
+(()=>{const menu=$("menu"),bg=$("burger"),show=o=>{menu.hidden=!o;bg.setAttribute("aria-expanded",o)};
+bg.onclick=e=>{e.stopPropagation();show(menu.hidden)};
+document.addEventListener("click",()=>show(false));
+document.addEventListener("keydown",e=>{if(e.key=="Escape")show(false)});
+$("myatt").onclick=()=>{const ar=L=="ar",w=(e,a)=>ar?a:e,d=$("ad");
+const mins=r=>{if(!r.in||!r.out)return 0;const m=v=>{const[h,n]=v.split(":");return h*60+ +n};return(m(r.out)-m(r.in)+1440)%1440};
+const hm=n=>Math.floor(n/60)+":"+String(n%60).padStart(2,"0");
+d.innerHTML=`<h1>${w("My attendance","جدول حضوري")}</h1><input type="month" id="am" value="${day().slice(0,7)}"><div id="at"></div><button class="main" id="ac">${w("Close","إغلاق")}</button>`;
+const q=i=>d.querySelector("#"+i);
+const fill=()=>{const a=get("fm-attend",[]).filter(r=>r.phone==me.phone&&String(r.date).startsWith(q("am").value)).sort((x,y)=>y.date.localeCompare(x.date));
+q("at").innerHTML=a.length?`<p><b>${w("Days","أيام الحضور")}: ${new Set(a.map(r=>r.date)).size}</b> | ${w("Hours","إجمالي الساعات")}: <b dir="ltr">${hm(a.reduce((n,r)=>n+mins(r),0))}</b></p><table><thead><tr>${[w("Day","اليوم"),w("Site","الموقع"),w("In","حضور"),w("Out","انصراف"),w("Hours","ساعات")].map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${a.map(r=>`<tr><td>${new Date(r.date+"T12:00:00").toLocaleDateString(ar?"ar-EG":"en-GB",{weekday:"short",day:"numeric",month:"numeric"})}</td><td>${esc(r.site)}</td><td dir="ltr">${esc(r.in||"—")}</td><td dir="ltr">${esc(r.out||"—")}</td><td dir="ltr">${r.out?hm(mins(r)):"—"}</td></tr>`).join("")}</tbody></table>`:`<p class="mut">${w("No attendance recorded this month.","مفيش حضور متسجل في الشهر ده.")}</p>`};
+q("am").onchange=fill;q("ac").onclick=()=>d.close();fill();d.showModal()};
+})();
+</script>
+</body>
+</html>
